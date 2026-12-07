@@ -1,0 +1,27 @@
+{
+  "v_account_scores": "updated",
+  "phrase_seed": {
+    "phrases": 27,
+    "notices": 15
+  },
+  "score_sample": [
+    {
+      "account_id": "ACC-0035636",
+      "score_propensity": 0.8157506585121155,
+      "score_roll_rate": 0.09970542043447495,
+      "dialer_priority": 1082
+    },
+    {
+      "account_id": "ACC-0034572",
+      "score_propensity": 0.7828711271286011,
+      "score_roll_rate": 0.3735443949699402,
+      "dialer_priority": 1078
+    },
+    {
+      "account_id": "ACC-0017954",
+      "score_propensity": 0.7830422520637512,
+      "score_roll_rate": 0.18065600097179413,
+      "dialer_priority": 1078
+    }
+  ]
+}

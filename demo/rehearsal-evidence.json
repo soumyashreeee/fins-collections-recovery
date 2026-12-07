@@ -1,0 +1,179 @@
+{
+  "started_at": "2026-12-07T19:18:35.082926+00:00",
+  "steps": [
+    {
+      "name": "warm_warehouse",
+      "ok": true,
+      "seconds": 0.98,
+      "detail": {
+        "select1": [
+          [
+            "1"
+          ]
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "cro_west_gnpa",
+      "ok": true,
+      "seconds": 5.71,
+      "detail": {
+        "rows": [
+          [
+            "WEST",
+            "0.0288"
+          ]
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "model_metrics",
+      "ok": true,
+      "seconds": 1.1,
+      "detail": {
+        "rows": [
+          [
+            "early_warning",
+            "0.92"
+          ],
+          [
+            "propensity_to_pay",
+            "0.771"
+          ],
+          [
+            "roll_rate",
+            "0.885"
+          ]
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "anomalies",
+      "ok": true,
+      "seconds": 2.03,
+      "detail": {
+        "rows": [
+          [
+            "81",
+            "6019",
+            "201"
+          ]
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "app_running",
+      "ok": true,
+      "seconds": 0.09,
+      "detail": {
+        "state": "RUNNING",
+        "url": "https://collections-workbench-1788071229250230.aws.databricksapps.com"
+      },
+      "error": null
+    },
+    {
+      "name": "lakebase_sync_meta",
+      "ok": true,
+      "seconds": 0.32,
+      "detail": {
+        "meta": [
+          [
+            "2026-12-07 19:18:18.753734+00:00",
+            "{'lb_open_ptp': 15000, 'lb_agent_queue': 5000, 'lb_case_snapshot': 8000, 'lb_legal_timeline': 12117}"
+          ]
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "genie_west_gnpa",
+      "ok": true,
+      "seconds": 13.56,
+      "detail": {
+        "status": "COMPLETED",
+        "has_west": true,
+        "snippet": "The **WEST** circle has the highest GNPA percent as of 2025-11-28 month-end, with a value of **2.88%**. The next highest is SOUTH at 2.32%, while the lowest is NORTH at 1.15%. This indicates that WEST has a notably higher proportion of non-"
+      },
+      "error": null
+    },
+    {
+      "name": "e2e_job_present",
+      "ok": true,
+      "seconds": 0.12,
+      "detail": {
+        "jobs": [
+          [
+            590275401779468,
+            "[dev soumyashree_patra] collections-e2e-demo-refresh"
+          ]
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "alerts_present",
+      "ok": true,
+      "seconds": 0.13,
+      "detail": {
+        "alerts": [
+          [
+            "3e1b8b53-c3e8-46ca-b341-407ccad7ef4b",
+            "[dev] BTB Vendor Outage Spike (VEND_NORTH_01)"
+          ],
+          [
+            "980c88aa-5f2e-4a96-ab86-b3a21cba31c7",
+            "[dev] BTB Diwali NACH Bounce Spike"
+          ],
+          [
+            "ed493809-b399-4c37-93ab-b348c455dc90",
+            "[dev] BTB Vendor Outage Spike V2"
+          ],
+          [
+            "c893729d-82b6-4611-84a8-04653024dcb1",
+            "[dev] BTB Diwali NACH Bounce Spike V2"
+          ]
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "persona_matrix",
+      "ok": true,
+      "seconds": 0.07,
+      "detail": {
+        "assertion_issues": [],
+        "keys": [
+          "user",
+          "limits",
+          "sp_mapping",
+          "assertion_issues",
+          "matrix",
+          "extras"
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "agent_evals",
+      "ok": true,
+      "seconds": 0.0,
+      "detail": {
+        "overall": 1.0,
+        "pass_rates": {
+          "guardrail_compliance": 1.0,
+          "language_correctness": 1.0,
+          "tool_use_accuracy": 1.0,
+          "groundedness": 1.0
+        }
+      },
+      "error": null
+    }
+  ],
+  "finished_at": "2026-12-07T19:18:59.195096+00:00",
+  "all_ok": true,
+  "total_seconds": 24.11
+}

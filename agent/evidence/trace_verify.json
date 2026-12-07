@@ -1,0 +1,37 @@
+{
+  "experiment_id": "1640786448531922",
+  "searched": [
+    {
+      "id": "tr-784c001f922ebed038cf70cbe3cd93e1",
+      "spans": [
+        "root_span"
+      ]
+    },
+    {
+      "id": "tr-98fd9bc34a88282d8d778556b7e7da8f",
+      "spans": [
+        "root_span"
+      ]
+    },
+    {
+      "id": "tr-8686bfd519559ff4b243b08a2bdd19ff",
+      "spans": [
+        "root_span"
+      ]
+    },
+    {
+      "id": "tr-0953e5ae579aa4e5042785b3196612b8",
+      "spans": [
+        "root_span"
+      ]
+    },
+    {
+      "id": "tr-69fc7b816326ded5c827de3de317b743",
+      "spans": [
+        "root_span"
+      ]
+    }
+  ],
+  "fresh_trace_id": "tr-6557f27df4f02bced5599c03c8872748",
+  "fresh_ok": true
+}

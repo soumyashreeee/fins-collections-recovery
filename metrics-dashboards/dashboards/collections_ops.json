@@ -1,0 +1,644 @@
+{
+  "datasets": [
+    {
+      "name": "ds_ptp_team",
+      "displayName": "PTP by team",
+      "queryLines": [
+        "SELECT assigned_team, circle,\n",
+        "  CAST(DATE_TRUNC('MONTH', ptp_date) AS DATE) AS ptp_month,\n",
+        "  COUNT(*) AS ptp_count,\n",
+        "  SUM(CASE WHEN kept_flag THEN 1 ELSE 0 END) AS kept_count,\n",
+        "  SUM(CASE WHEN kept_flag THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS kept_rate,\n",
+        "  SUM(CASE WHEN kept_flag THEN ptp_amount ELSE 0 END) AS kept_amount,\n",
+        "  SUM(ptp_amount) AS ptp_amount\n",
+        "FROM fact_ptp\n",
+        "GROUP BY assigned_team, circle, CAST(DATE_TRUNC('MONTH', ptp_date) AS DATE)"
+      ]
+    },
+    {
+      "name": "ds_outage",
+      "displayName": "Vendor outage daily",
+      "queryLines": [
+        "SELECT CAST(DATE_TRUNC('DAY', attempt_ts) AS DATE) AS attempt_date,\n",
+        "  vendor_id, circle, channel,\n",
+        "  SUM(CASE WHEN contact_result = 'VENDOR_OUTAGE' THEN 1 ELSE 0 END) AS outage_count,\n",
+        "  COUNT(*) AS attempts,\n",
+        "  SUM(CASE WHEN contact_result IN ('RPC','PTP','PROMISE_PARTIAL','REFUSED') THEN 1 ELSE 0 END) * 1.0 / COUNT(*) AS rpc_rate\n",
+        "FROM fact_contact_attempt\n",
+        "GROUP BY 1, 2, 3, 4"
+      ]
+    },
+    {
+      "name": "ds_cost",
+      "displayName": "Cost to collect by team",
+      "queryLines": [
+        "WITH spend AS (\n",
+        "  SELECT assigned_team, SUM(unit_cost_inr) AS spend\n",
+        "  FROM helper_contact_cost GROUP BY assigned_team\n",
+        "), rec AS (\n",
+        "  SELECT assigned_team, SUM(CASE WHEN kept_flag THEN ptp_amount ELSE 0 END) AS recovered\n",
+        "  FROM fact_ptp GROUP BY assigned_team\n",
+        ")\n",
+        "SELECT s.assigned_team, s.spend, r.recovered,\n",
+        "  s.spend / NULLIF(r.recovered, 0) AS cost_to_collect\n",
+        "FROM spend s JOIN rec r ON s.assigned_team = r.assigned_team"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "ops",
+      "displayName": "Ops Floor",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "hdr",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Collections Ops Floor\n",
+                "\n",
+                "TEAM_WEST_02 broken-PTP pocket drives cost-to-collect; VEND_NORTH_01 mid-Sep outage collapses contact rate."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "flt_team",
+            "queries": [
+              {
+                "name": "flt_team_q",
+                "query": {
+                  "datasetName": "ds_ptp_team",
+                  "fields": [
+                    {
+                      "name": "assigned_team",
+                      "expression": "`assigned_team`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "assigned_team",
+                    "displayName": "Team",
+                    "queryName": "flt_team_q"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Team"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "flt_vendor",
+            "queries": [
+              {
+                "name": "flt_vendor_q",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "vendor_id",
+                      "expression": "`vendor_id`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "vendor_id",
+                    "displayName": "Vendor",
+                    "queryName": "flt_vendor_q"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Vendor"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "flt_channel",
+            "queries": [
+              {
+                "name": "flt_channel_q",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "channel",
+                      "expression": "`channel`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "channel",
+                    "displayName": "Channel",
+                    "queryName": "flt_channel_q"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Channel"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_kept",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ptp_team",
+                  "fields": [
+                    {
+                      "name": "avg(kept_rate)",
+                      "expression": "AVG(`kept_rate`)"
+                    },
+                    {
+                      "name": "monthly(ptp_month)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `ptp_month`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(kept_rate)",
+                  "displayName": "PTP Kept Rate",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "monthly(ptp_month)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "PTP Kept Rate"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_ptp",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ptp_team",
+                  "fields": [
+                    {
+                      "name": "sum(ptp_count)",
+                      "expression": "SUM(`ptp_count`)"
+                    },
+                    {
+                      "name": "monthly(ptp_month)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `ptp_month`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(ptp_count)",
+                  "displayName": "PTP Count",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "monthly(ptp_month)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "PTP Count"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_rpc",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "avg(rpc_rate)",
+                      "expression": "AVG(`rpc_rate`)"
+                    },
+                    {
+                      "name": "daily(attempt_date)",
+                      "expression": "DATE_TRUNC(\"DAY\", `attempt_date`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(rpc_rate)",
+                  "displayName": "RPC Rate",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "daily(attempt_date)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "RPC Rate"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_outage",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "sum(outage_count)",
+                      "expression": "SUM(`outage_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(outage_count)",
+                  "displayName": "Vendor Outages",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Vendor Outages"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_kept",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_ptp_team",
+                  "fields": [
+                    {
+                      "name": "assigned_team",
+                      "expression": "`assigned_team`"
+                    },
+                    {
+                      "name": "avg(kept_rate)",
+                      "expression": "AVG(`kept_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "assigned_team",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(kept_rate)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "PTP kept rate by team",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "PTP kept rate by team"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_ctc",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_cost",
+                  "fields": [
+                    {
+                      "name": "assigned_team",
+                      "expression": "`assigned_team`"
+                    },
+                    {
+                      "name": "avg(cost_to_collect)",
+                      "expression": "AVG(`cost_to_collect`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "assigned_team",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(cost_to_collect)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Cost to collect by team",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Cost to collect by team"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 7,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "line_outage",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "attempt_date",
+                      "expression": "`attempt_date`"
+                    },
+                    {
+                      "name": "sum(outage_count)",
+                      "expression": "SUM(`outage_count`)"
+                    },
+                    {
+                      "name": "vendor_id",
+                      "expression": "`vendor_id`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "attempt_date",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(outage_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "VEND_NORTH_01 outage days",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "vendor_id",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "VEND_NORTH_01 outage days"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#F5F8FA",
+        "dark": "#0F171D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#152028"
+      },
+      "widgetBorderColor": {
+        "light": "#FFFFFF",
+        "dark": "#152028"
+      },
+      "fontColor": {
+        "light": "#0B1F2A",
+        "dark": "#E8EEF2"
+      },
+      "selectionColor": {
+        "light": "#1F6A8A",
+        "dark": "#5ADBFF"
+      },
+      "visualizationColors": [
+        "#0B3A5B",
+        "#1F6A8A",
+        "#3C9A9A",
+        "#E8A838",
+        "#C75B39",
+        "#5C7A8A",
+        "#2E8B57"
+      ],
+      "widgetHeaderAlignment": "LEFT",
+      "fontFamily": "IBM Plex Sans",
+      "widgetCornerRadius": 8
+    }
+  }
+}

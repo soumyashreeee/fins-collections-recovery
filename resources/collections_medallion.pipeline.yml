@@ -1,0 +1,22 @@
+resources:
+  pipelines:
+    collections_medallion:
+      name: collections-medallion
+      catalog: ${var.catalog}
+      schema: bronze
+      serverless: true
+      continuous: false
+      photon: true
+      channel: CURRENT
+      edition: ADVANCED
+      root_path: ../pipelines/collections_medallion
+      libraries:
+        - glob:
+            include: ../pipelines/collections_medallion/transformations/**
+      configuration:
+        catalog: ${var.catalog}
+        pipelines.numUpdateRetryAttempts: "1"
+        pipelines.maxFlowRetryAttempts: "1"
+      tags:
+        project: collections-recovery-demo
+        milestone: m2

@@ -1,0 +1,2161 @@
+{
+  "user": "soumyashree.patra@gmail.com",
+  "limits": {
+    "free_edition_single_user": true,
+    "workspace_groups_not_uc_grant_principals": true,
+    "grants_applied_to_persona_service_principals": true,
+    "is_member_custom_workspace_groups_not_visible_in_serverless_sql": true,
+    "demo_persona_map_used_for_udf_simulation": true,
+    "owner_can_read_all_owned_views": true,
+    "system_catalog_grants_denied_no_manage": true
+  },
+  "sp_mapping": {
+    "SP_FIELD_TELE_AGENT": {
+      "group": "grp_field_tele_agent",
+      "sp_display_name": "sp_persona_field_tele_agent",
+      "sp_id": "71472087830121",
+      "application_id": "8d6a0454-cbe0-4a3e-ac3a-276ab185e103",
+      "added_to_group": false
+    },
+    "SP_COLLECTIONS_MANAGER": {
+      "group": "grp_collections_manager",
+      "sp_display_name": "sp_persona_collections_manager",
+      "sp_id": "72499327274851",
+      "application_id": "0658c2c7-656f-44a6-b516-c4fec2402532",
+      "added_to_group": false
+    },
+    "SP_COMPLIANCE_AUDIT": {
+      "group": "grp_compliance_audit",
+      "sp_display_name": "sp_persona_compliance_audit",
+      "sp_id": "75832232567780",
+      "application_id": "bd093b90-2146-4125-a074-712590e3b4a5",
+      "added_to_group": false
+    },
+    "SP_EXECUTIVE_ANALYST": {
+      "group": "grp_executive_analyst",
+      "sp_display_name": "sp_persona_executive_analyst",
+      "sp_id": "77901082366098",
+      "application_id": "abf154bb-4b34-449b-8c2f-d165c865b4c6",
+      "added_to_group": false
+    },
+    "SP_APP_SERVICE": {
+      "group": "grp_app_service",
+      "sp_display_name": "sp_persona_app_service",
+      "sp_id": "70704011417538",
+      "application_id": "7833fb8d-8916-4919-8a0d-ba387e72463b",
+      "added_to_group": false
+    }
+  },
+  "assertion_issues": [],
+  "matrix": [
+    {
+      "persona": "none",
+      "checks": {
+        "membership": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "u",
+            "agent_grp",
+            "compliance_grp",
+            "is_compliance_fn",
+            "is_agent_only_fn",
+            "is_executive_only_fn",
+            "mapped_persona"
+          ],
+          "rows": [
+            [
+              "soumyashree.patra@gmail.com",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "none"
+            ]
+          ]
+        },
+        "mask_udfs": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "aadhaar",
+            "pan",
+            "phone",
+            "name_mask"
+          ],
+          "rows": [
+            [
+              "XXXX-XXXX-9012",
+              "XXXXXX234F",
+              "XXXXXX3210",
+              "Priya Sharma"
+            ]
+          ]
+        },
+        "row_filter_circle": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "circle",
+            "visible"
+          ],
+          "rows": [
+            [
+              "WEST",
+              "true"
+            ],
+            [
+              "TN_CIRCLE",
+              "true"
+            ],
+            [
+              "NORTH",
+              "true"
+            ],
+            [
+              "SOUTH",
+              "true"
+            ],
+            [
+              "EAST",
+              "true"
+            ]
+          ]
+        },
+        "v_agent_queue_by_circle": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "circle",
+            "n"
+          ],
+          "rows": [
+            [
+              "EAST",
+              "4475"
+            ],
+            [
+              "NORTH",
+              "13035"
+            ],
+            [
+              "SOUTH",
+              "8748"
+            ],
+            [
+              "TN_CIRCLE",
+              "9746"
+            ],
+            [
+              "WEST",
+              "13996"
+            ]
+          ]
+        },
+        "v_case_360_sample": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth",
+            "customer_name",
+            "circle"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "XXXX-XXXX-5191",
+              "XXXXXXCS5V",
+              "XXXXXX8666",
+              "Aditya Kumar",
+              "WEST"
+            ],
+            [
+              "CUST-0032735",
+              "XXXX-XXXX-1544",
+              "XXXXXXFG1G",
+              "XXXXXX9391",
+              "Rohan Nair",
+              "SOUTH"
+            ],
+            [
+              "CUST-0033537",
+              "XXXX-XXXX-4152",
+              "XXXXXXNH6F",
+              "XXXXXX5079",
+              "Rahul Pillai",
+              "WEST"
+            ]
+          ]
+        },
+        "governed_table_select": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth",
+            "circle"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "XXXX-XXXX-5191",
+              "XXXXXXCS5V",
+              "XXXXXX8666",
+              "WEST"
+            ],
+            [
+              "CUST-0032735",
+              "XXXX-XXXX-1544",
+              "XXXXXXFG1G",
+              "XXXXXX9391",
+              "SOUTH"
+            ],
+            [
+              "CUST-0033014",
+              "XXXX-XXXX-6635",
+              "XXXXXXYL5S",
+              "XXXXXX6584",
+              "TN_CIRCLE"
+            ]
+          ]
+        },
+        "v_customer_pii": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "001149825191",
+              "XGHCS5V",
+              "8071088666"
+            ],
+            [
+              "CUST-0032735",
+              "001776111544",
+              "VULFG1G",
+              "7153019391"
+            ]
+          ],
+          "note": "Owner can always read this view; GRANT restricts non-owner SPs to compliance only"
+        }
+      }
+    },
+    {
+      "persona": "agent",
+      "checks": {
+        "membership": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "u",
+            "agent_grp",
+            "compliance_grp",
+            "is_compliance_fn",
+            "is_agent_only_fn",
+            "is_executive_only_fn",
+            "mapped_persona"
+          ],
+          "rows": [
+            [
+              "soumyashree.patra@gmail.com",
+              "false",
+              "false",
+              "false",
+              "true",
+              "false",
+              "agent"
+            ]
+          ]
+        },
+        "mask_udfs": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "aadhaar",
+            "pan",
+            "phone",
+            "name_mask"
+          ],
+          "rows": [
+            [
+              "XXXX-XXXX-9012",
+              "XXXXXX234F",
+              "XXXXXX3210",
+              "Priya Sharma"
+            ]
+          ]
+        },
+        "row_filter_circle": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "circle",
+            "visible"
+          ],
+          "rows": [
+            [
+              "WEST",
+              "true"
+            ],
+            [
+              "TN_CIRCLE",
+              "true"
+            ],
+            [
+              "NORTH",
+              "false"
+            ],
+            [
+              "SOUTH",
+              "false"
+            ],
+            [
+              "EAST",
+              "false"
+            ]
+          ]
+        },
+        "v_agent_queue_by_circle": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "circle",
+            "n"
+          ],
+          "rows": [
+            [
+              "TN_CIRCLE",
+              "4902"
+            ],
+            [
+              "WEST",
+              "7064"
+            ]
+          ]
+        },
+        "v_case_360_sample": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth",
+            "customer_name",
+            "circle"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "XXXX-XXXX-5191",
+              "XXXXXXCS5V",
+              "XXXXXX8666",
+              "Aditya Kumar",
+              "WEST"
+            ],
+            [
+              "CUST-0033537",
+              "XXXX-XXXX-4152",
+              "XXXXXXNH6F",
+              "XXXXXX5079",
+              "Rahul Pillai",
+              "WEST"
+            ],
+            [
+              "CUST-0033881",
+              "XXXX-XXXX-9147",
+              "XXXXXXTD0Y",
+              "XXXXXX3149",
+              "Ayaan Narayanan",
+              "WEST"
+            ]
+          ]
+        },
+        "governed_table_select": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth",
+            "circle"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "XXXX-XXXX-5191",
+              "XXXXXXCS5V",
+              "XXXXXX8666",
+              "WEST"
+            ],
+            [
+              "CUST-0033014",
+              "XXXX-XXXX-6635",
+              "XXXXXXYL5S",
+              "XXXXXX6584",
+              "TN_CIRCLE"
+            ],
+            [
+              "CUST-0033089",
+              "XXXX-XXXX-7149",
+              "XXXXXXSY8B",
+              "XXXXXX9865",
+              "TN_CIRCLE"
+            ]
+          ]
+        },
+        "v_customer_pii": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "001149825191",
+              "XGHCS5V",
+              "8071088666"
+            ],
+            [
+              "CUST-0032735",
+              "001776111544",
+              "VULFG1G",
+              "7153019391"
+            ]
+          ],
+          "note": "Owner can always read this view; GRANT restricts non-owner SPs to compliance only"
+        }
+      }
+    },
+    {
+      "persona": "manager",
+      "checks": {
+        "membership": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "u",
+            "agent_grp",
+            "compliance_grp",
+            "is_compliance_fn",
+            "is_agent_only_fn",
+            "is_executive_only_fn",
+            "mapped_persona"
+          ],
+          "rows": [
+            [
+              "soumyashree.patra@gmail.com",
+              "false",
+              "false",
+              "false",
+              "false",
+              "false",
+              "manager"
+            ]
+          ]
+        },
+        "mask_udfs": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "aadhaar",
+            "pan",
+            "phone",
+            "name_mask"
+          ],
+          "rows": [
+            [
+              "XXXX-XXXX-9012",
+              "XXXXXX234F",
+              "XXXXXX3210",
+              "Priya Sharma"
+            ]
+          ]
+        },
+        "row_filter_circle": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "circle",
+            "visible"
+          ],
+          "rows": [
+            [
+              "WEST",
+              "true"
+            ],
+            [
+              "TN_CIRCLE",
+              "true"
+            ],
+            [
+              "NORTH",
+              "true"
+            ],
+            [
+              "SOUTH",
+              "true"
+            ],
+            [
+              "EAST",
+              "true"
+            ]
+          ]
+        },
+        "v_agent_queue_by_circle": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "circle",
+            "n"
+          ],
+          "rows": [
+            [
+              "EAST",
+              "4475"
+            ],
+            [
+              "NORTH",
+              "13035"
+            ],
+            [
+              "SOUTH",
+              "8748"
+            ],
+            [
+              "TN_CIRCLE",
+              "9746"
+            ],
+            [
+              "WEST",
+              "13996"
+            ]
+          ]
+        },
+        "v_case_360_sample": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth",
+            "customer_name",
+            "circle"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "XXXX-XXXX-5191",
+              "XXXXXXCS5V",
+              "XXXXXX8666",
+              "Aditya Kumar",
+              "WEST"
+            ],
+            [
+              "CUST-0032735",
+              "XXXX-XXXX-1544",
+              "XXXXXXFG1G",
+              "XXXXXX9391",
+              "Rohan Nair",
+              "SOUTH"
+            ],
+            [
+              "CUST-0033537",
+              "XXXX-XXXX-4152",
+              "XXXXXXNH6F",
+              "XXXXXX5079",
+              "Rahul Pillai",
+              "WEST"
+            ]
+          ]
+        },
+        "governed_table_select": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth",
+            "circle"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "XXXX-XXXX-5191",
+              "XXXXXXCS5V",
+              "XXXXXX8666",
+              "WEST"
+            ],
+            [
+              "CUST-0032735",
+              "XXXX-XXXX-1544",
+              "XXXXXXFG1G",
+              "XXXXXX9391",
+              "SOUTH"
+            ],
+            [
+              "CUST-0033014",
+              "XXXX-XXXX-6635",
+              "XXXXXXYL5S",
+              "XXXXXX6584",
+              "TN_CIRCLE"
+            ]
+          ]
+        },
+        "v_customer_pii": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "001149825191",
+              "XGHCS5V",
+              "8071088666"
+            ],
+            [
+              "CUST-0032735",
+              "001776111544",
+              "VULFG1G",
+              "7153019391"
+            ]
+          ],
+          "note": "Owner can always read this view; GRANT restricts non-owner SPs to compliance only"
+        }
+      }
+    },
+    {
+      "persona": "compliance",
+      "checks": {
+        "membership": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "u",
+            "agent_grp",
+            "compliance_grp",
+            "is_compliance_fn",
+            "is_agent_only_fn",
+            "is_executive_only_fn",
+            "mapped_persona"
+          ],
+          "rows": [
+            [
+              "soumyashree.patra@gmail.com",
+              "false",
+              "false",
+              "true",
+              "false",
+              "false",
+              "compliance"
+            ]
+          ]
+        },
+        "mask_udfs": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "aadhaar",
+            "pan",
+            "phone",
+            "name_mask"
+          ],
+          "rows": [
+            [
+              "123456789012",
+              "ABCDE1234F",
+              "9876543210",
+              "Priya Sharma"
+            ]
+          ]
+        },
+        "row_filter_circle": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "circle",
+            "visible"
+          ],
+          "rows": [
+            [
+              "WEST",
+              "true"
+            ],
+            [
+              "TN_CIRCLE",
+              "true"
+            ],
+            [
+              "NORTH",
+              "true"
+            ],
+            [
+              "SOUTH",
+              "true"
+            ],
+            [
+              "EAST",
+              "true"
+            ]
+          ]
+        },
+        "v_agent_queue_by_circle": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "circle",
+            "n"
+          ],
+          "rows": [
+            [
+              "EAST",
+              "4475"
+            ],
+            [
+              "NORTH",
+              "13035"
+            ],
+            [
+              "SOUTH",
+              "8748"
+            ],
+            [
+              "TN_CIRCLE",
+              "9746"
+            ],
+            [
+              "WEST",
+              "13996"
+            ]
+          ]
+        },
+        "v_case_360_sample": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth",
+            "customer_name",
+            "circle"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "001149825191",
+              "XGHCS5V",
+              "8071088666",
+              "Aditya Kumar",
+              "WEST"
+            ],
+            [
+              "CUST-0032735",
+              "001776111544",
+              "VULFG1G",
+              "7153019391",
+              "Rohan Nair",
+              "SOUTH"
+            ],
+            [
+              "CUST-0033537",
+              "000534464152",
+              "KEWNH6F",
+              "6862685079",
+              "Rahul Pillai",
+              "WEST"
+            ]
+          ]
+        },
+        "governed_table_select": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth",
+            "circle"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "001149825191",
+              "XGHCS5V",
+              "8071088666",
+              "WEST"
+            ],
+            [
+              "CUST-0032735",
+              "001776111544",
+              "VULFG1G",
+              "7153019391",
+              "SOUTH"
+            ],
+            [
+              "CUST-0033014",
+              "000492206635",
+              "BDPYL5S",
+              "6549176584",
+              "TN_CIRCLE"
+            ]
+          ]
+        },
+        "v_customer_pii": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "001149825191",
+              "XGHCS5V",
+              "8071088666"
+            ],
+            [
+              "CUST-0032735",
+              "001776111544",
+              "VULFG1G",
+              "7153019391"
+            ]
+          ],
+          "note": "Owner can always read this view; GRANT restricts non-owner SPs to compliance only"
+        }
+      }
+    },
+    {
+      "persona": "executive",
+      "checks": {
+        "membership": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "u",
+            "agent_grp",
+            "compliance_grp",
+            "is_compliance_fn",
+            "is_agent_only_fn",
+            "is_executive_only_fn",
+            "mapped_persona"
+          ],
+          "rows": [
+            [
+              "soumyashree.patra@gmail.com",
+              "false",
+              "false",
+              "false",
+              "false",
+              "true",
+              "executive"
+            ]
+          ]
+        },
+        "mask_udfs": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "aadhaar",
+            "pan",
+            "phone",
+            "name_mask"
+          ],
+          "rows": [
+            [
+              "XXXX-XXXX-9012",
+              "XXXXXX234F",
+              "XXXXXX3210",
+              "P."
+            ]
+          ]
+        },
+        "row_filter_circle": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "circle",
+            "visible"
+          ],
+          "rows": [
+            [
+              "WEST",
+              "true"
+            ],
+            [
+              "TN_CIRCLE",
+              "true"
+            ],
+            [
+              "NORTH",
+              "true"
+            ],
+            [
+              "SOUTH",
+              "true"
+            ],
+            [
+              "EAST",
+              "true"
+            ]
+          ]
+        },
+        "v_agent_queue_by_circle": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "circle",
+            "n"
+          ],
+          "rows": [
+            [
+              "EAST",
+              "4475"
+            ],
+            [
+              "NORTH",
+              "13035"
+            ],
+            [
+              "SOUTH",
+              "8748"
+            ],
+            [
+              "TN_CIRCLE",
+              "9746"
+            ],
+            [
+              "WEST",
+              "13996"
+            ]
+          ]
+        },
+        "v_case_360_sample": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth",
+            "customer_name",
+            "circle"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "XXXX-XXXX-5191",
+              "XXXXXXCS5V",
+              "XXXXXX8666",
+              "A.",
+              "WEST"
+            ],
+            [
+              "CUST-0032735",
+              "XXXX-XXXX-1544",
+              "XXXXXXFG1G",
+              "XXXXXX9391",
+              "R.",
+              "SOUTH"
+            ],
+            [
+              "CUST-0033537",
+              "XXXX-XXXX-4152",
+              "XXXXXXNH6F",
+              "XXXXXX5079",
+              "R.",
+              "WEST"
+            ]
+          ]
+        },
+        "governed_table_select": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth",
+            "circle"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "XXXX-XXXX-5191",
+              "XXXXXXCS5V",
+              "XXXXXX8666",
+              "WEST"
+            ],
+            [
+              "CUST-0032735",
+              "XXXX-XXXX-1544",
+              "XXXXXXFG1G",
+              "XXXXXX9391",
+              "SOUTH"
+            ],
+            [
+              "CUST-0033014",
+              "XXXX-XXXX-6635",
+              "XXXXXXYL5S",
+              "XXXXXX6584",
+              "TN_CIRCLE"
+            ]
+          ]
+        },
+        "v_customer_pii": {
+          "ok": true,
+          "error": null,
+          "cols": [
+            "customer_id",
+            "aadhaar_synth",
+            "pan_synth",
+            "phone_synth"
+          ],
+          "rows": [
+            [
+              "CUST-0032726",
+              "001149825191",
+              "XGHCS5V",
+              "8071088666"
+            ],
+            [
+              "CUST-0032735",
+              "001776111544",
+              "VULFG1G",
+              "7153019391"
+            ]
+          ],
+          "note": "Owner can always read this view; GRANT restricts non-owner SPs to compliance only"
+        }
+      }
+    }
+  ],
+  "extras": {
+    "show_grants_catalog": {
+      "ok": true,
+      "error": null,
+      "cols": [
+        "Principal",
+        "ActionType",
+        "ObjectType",
+        "ObjectKey"
+      ],
+      "rows": [
+        [
+          "7833fb8d-8916-4919-8a0d-ba387e72463b",
+          "USE CATALOG",
+          "CATALOG",
+          "demo_collections_recovery"
+        ],
+        [
+          "8d6a0454-cbe0-4a3e-ac3a-276ab185e103",
+          "USE CATALOG",
+          "CATALOG",
+          "demo_collections_recovery"
+        ],
+        [
+          "0658c2c7-656f-44a6-b516-c4fec2402532",
+          "USE CATALOG",
+          "CATALOG",
+          "demo_collections_recovery"
+        ],
+        [
+          "602578fb-af75-4e96-bdba-20997dc1adee",
+          "USE CATALOG",
+          "CATALOG",
+          "demo_collections_recovery"
+        ],
+        [
+          "bd093b90-2146-4125-a074-712590e3b4a5",
+          "USE CATALOG",
+          "CATALOG",
+          "demo_collections_recovery"
+        ],
+        [
+          "abf154bb-4b34-449b-8c2f-d165c865b4c6",
+          "USE CATALOG",
+          "CATALOG",
+          "demo_collections_recovery"
+        ],
+        [
+          "03cb7dfe-4833-45f6-bb7c-fc9188bd529c",
+          "USE CATALOG",
+          "CATALOG",
+          "demo_collections_recovery"
+        ],
+        [
+          "account users",
+          "USE CATALOG",
+          "CATALOG",
+          "demo_collections_recovery"
+        ],
+        [
+          "soumyashree.patra@gmail.com",
+          "USE CATALOG",
+          "CATALOG",
+          "demo_collections_recovery"
+        ]
+      ]
+    },
+    "show_grants_app_case360": {
+      "ok": true,
+      "error": null,
+      "cols": [
+        "Principal",
+        "ActionType",
+        "ObjectType",
+        "ObjectKey"
+      ],
+      "rows": [
+        [
+          "7833fb8d-8916-4919-8a0d-ba387e72463b",
+          "SELECT",
+          "TABLE",
+          "demo_collections_recovery.app.v_case_360"
+        ],
+        [
+          "8d6a0454-cbe0-4a3e-ac3a-276ab185e103",
+          "SELECT",
+          "TABLE",
+          "demo_collections_recovery.app.v_case_360"
+        ],
+        [
+          "0658c2c7-656f-44a6-b516-c4fec2402532",
+          "SELECT",
+          "TABLE",
+          "demo_collections_recovery.app.v_case_360"
+        ],
+        [
+          "602578fb-af75-4e96-bdba-20997dc1adee",
+          "SELECT",
+          "SCHEMA",
+          "demo_collections_recovery.app"
+        ],
+        [
+          "bd093b90-2146-4125-a074-712590e3b4a5",
+          "SELECT",
+          "TABLE",
+          "demo_collections_recovery.app.v_case_360"
+        ],
+        [
+          "abf154bb-4b34-449b-8c2f-d165c865b4c6",
+          "SELECT",
+          "TABLE",
+          "demo_collections_recovery.app.v_case_360"
+        ]
+      ]
+    },
+    "show_grants_app_pii": {
+      "ok": true,
+      "error": null,
+      "cols": [
+        "Principal",
+        "ActionType",
+        "ObjectType",
+        "ObjectKey"
+      ],
+      "rows": [
+        [
+          "602578fb-af75-4e96-bdba-20997dc1adee",
+          "SELECT",
+          "SCHEMA",
+          "demo_collections_recovery.app"
+        ],
+        [
+          "bd093b90-2146-4125-a074-712590e3b4a5",
+          "SELECT",
+          "TABLE",
+          "demo_collections_recovery.app.v_customer_pii"
+        ]
+      ]
+    },
+    "show_grants_bronze": {
+      "ok": true,
+      "error": null,
+      "cols": [
+        "Principal",
+        "ActionType",
+        "ObjectType",
+        "ObjectKey"
+      ],
+      "rows": [
+        [
+          "bd093b90-2146-4125-a074-712590e3b4a5",
+          "SELECT",
+          "SCHEMA",
+          "demo_collections_recovery.bronze"
+        ],
+        [
+          "bd093b90-2146-4125-a074-712590e3b4a5",
+          "USE SCHEMA",
+          "SCHEMA",
+          "demo_collections_recovery.bronze"
+        ]
+      ]
+    },
+    "show_grants_features": {
+      "ok": true,
+      "error": null,
+      "cols": [
+        "Principal",
+        "ActionType",
+        "ObjectType",
+        "ObjectKey"
+      ],
+      "rows": [
+        [
+          "7833fb8d-8916-4919-8a0d-ba387e72463b",
+          "SELECT",
+          "SCHEMA",
+          "demo_collections_recovery.features"
+        ],
+        [
+          "7833fb8d-8916-4919-8a0d-ba387e72463b",
+          "USE SCHEMA",
+          "SCHEMA",
+          "demo_collections_recovery.features"
+        ],
+        [
+          "bd093b90-2146-4125-a074-712590e3b4a5",
+          "SELECT",
+          "SCHEMA",
+          "demo_collections_recovery.features"
+        ],
+        [
+          "bd093b90-2146-4125-a074-712590e3b4a5",
+          "USE SCHEMA",
+          "SCHEMA",
+          "demo_collections_recovery.features"
+        ]
+      ]
+    },
+    "show_grants_ml": {
+      "ok": true,
+      "error": null,
+      "cols": [
+        "Principal",
+        "ActionType",
+        "ObjectType",
+        "ObjectKey"
+      ],
+      "rows": [
+        [
+          "7833fb8d-8916-4919-8a0d-ba387e72463b",
+          "SELECT",
+          "SCHEMA",
+          "demo_collections_recovery.ml"
+        ],
+        [
+          "7833fb8d-8916-4919-8a0d-ba387e72463b",
+          "USE SCHEMA",
+          "SCHEMA",
+          "demo_collections_recovery.ml"
+        ],
+        [
+          "0658c2c7-656f-44a6-b516-c4fec2402532",
+          "SELECT",
+          "SCHEMA",
+          "demo_collections_recovery.ml"
+        ],
+        [
+          "0658c2c7-656f-44a6-b516-c4fec2402532",
+          "USE SCHEMA",
+          "SCHEMA",
+          "demo_collections_recovery.ml"
+        ],
+        [
+          "bd093b90-2146-4125-a074-712590e3b4a5",
+          "SELECT",
+          "SCHEMA",
+          "demo_collections_recovery.ml"
+        ],
+        [
+          "bd093b90-2146-4125-a074-712590e3b4a5",
+          "USE SCHEMA",
+          "SCHEMA",
+          "demo_collections_recovery.ml"
+        ],
+        [
+          "abf154bb-4b34-449b-8c2f-d165c865b4c6",
+          "SELECT",
+          "SCHEMA",
+          "demo_collections_recovery.ml"
+        ],
+        [
+          "abf154bb-4b34-449b-8c2f-d165c865b4c6",
+          "USE SCHEMA",
+          "SCHEMA",
+          "demo_collections_recovery.ml"
+        ]
+      ]
+    },
+    "describe_governed_table": {
+      "ok": true,
+      "error": null,
+      "cols": [
+        "col_name",
+        "data_type",
+        "comment"
+      ],
+      "rows": [
+        [
+          "customer_id",
+          "string",
+          null
+        ],
+        [
+          "customer_name",
+          "string",
+          null
+        ],
+        [
+          "aadhaar_synth",
+          "string",
+          null
+        ],
+        [
+          "pan_synth",
+          "string",
+          null
+        ],
+        [
+          "phone_synth",
+          "string",
+          null
+        ],
+        [
+          "language_pref",
+          "string",
+          null
+        ],
+        [
+          "state_code",
+          "string",
+          null
+        ],
+        [
+          "state_name",
+          "string",
+          null
+        ],
+        [
+          "circle",
+          "string",
+          null
+        ],
+        [
+          "segment",
+          "string",
+          null
+        ],
+        [
+          "kcc_ew_district",
+          "string",
+          null
+        ],
+        [
+          "# Clustering Information",
+          "",
+          ""
+        ],
+        [
+          "# col_name",
+          "data_type",
+          "comment"
+        ],
+        [
+          "",
+          "",
+          ""
+        ],
+        [
+          "# Detailed Table Information",
+          "",
+          ""
+        ],
+        [
+          "Catalog",
+          "demo_collections_recovery",
+          ""
+        ],
+        [
+          "Database",
+          "governance_demo",
+          ""
+        ],
+        [
+          "Table",
+          "dim_customer_pii",
+          ""
+        ],
+        [
+          "Created Time",
+          "Mon Dec 07 16:44:43 UTC 2026",
+          ""
+        ],
+        [
+          "Last Access",
+          "UNKNOWN",
+          ""
+        ],
+        [
+          "Created By",
+          "Spark ",
+          ""
+        ],
+        [
+          "Statistics",
+          "831080 bytes, 0 rows",
+          ""
+        ],
+        [
+          "Type",
+          "MANAGED",
+          ""
+        ],
+        [
+          "Comment",
+          "Governed customer PII copy for mask/row-filter demo (M5)",
+          ""
+        ],
+        [
+          "Collation",
+          "UTF8_BINARY",
+          ""
+        ],
+        [
+          "Location",
+          "",
+          ""
+        ],
+        [
+          "Provider",
+          "delta",
+          ""
+        ],
+        [
+          "Owner",
+          "soumyashree.patra@gmail.com",
+          ""
+        ],
+        [
+          "Is_managed_location",
+          "true",
+          ""
+        ],
+        [
+          "Predictive Optimization",
+          "ENABLE (inherited from METASTORE metastore_aws_us_east_2)",
+          ""
+        ],
+        [
+          "Table Properties",
+          "[clusterByAuto=true,clusteringColumns=[],delta.checkpoint.writeStatsAsJson=false,delta.checkpoint.writeStatsAsStruct=true,delta.checkpointPolicy=v2,delta.enableDeletionVectors=true,delta.enableInCommitTimestamps=true,delta.enableRowTracking=true,delta.feature.appendOnly=supported,delta.feature.clustering=supported,delta.feature.deletionVectors=supported,delta.feature.domainMetadata=supported,delta.feature.inCommitTimestamp=supported,delta.feature.invariants=supported,delta.feature.rowTracking=supported,delta.feature.v2Checkpoint=supported,delta.minReaderVersion=3,delta.minWriterVersion=7,delta.parquet.compression.codec=zstd,delta.parquet.format.version=2.12.0,delta.parquet.format.version.afe.internal=2.12.0,delta.rowTracking.materializedRowCommitVersionColumnName=_row-commit-version-col-710ca6e2-0772-4eb8-bbef-e7eb05517d3e,delta.rowTracking.materializedRowIdColumnName=_row-id-col-d2d8a282-a109-43f3-9f4b-4bd4603ba044]",
+          ""
+        ],
+        [
+          "Row Filter",
+          "`demo_collections_recovery`.`governance_demo`.`row_filter_agent_circle` ON (circle)",
+          ""
+        ],
+        [
+          "",
+          "",
+          ""
+        ],
+        [
+          "# Column Masks",
+          "",
+          ""
+        ],
+        [
+          "aadhaar_synth",
+          "`demo_collections_recovery`.`governance_demo`.`mask_aadhaar`",
+          ""
+        ],
+        [
+          "pan_synth",
+          "`demo_collections_recovery`.`governance_demo`.`mask_pan`",
+          ""
+        ],
+        [
+          "phone_synth",
+          "`demo_collections_recovery`.`governance_demo`.`mask_phone`",
+          ""
+        ]
+      ]
+    },
+    "table_lineage": {
+      "ok": true,
+      "error": null,
+      "cols": [
+        "source_table_full_name",
+        "target_table_full_name",
+        "event_time"
+      ],
+      "rows": [
+        [
+          "demo_collections_recovery.features.account_month_features",
+          "demo_collections_recovery.ml.training_early_warning",
+          "2026-12-07T18:28:25.566Z"
+        ],
+        [
+          "demo_collections_recovery.features.account_month_features",
+          "demo_collections_recovery.ml.training_roll_rate",
+          "2026-12-07T18:28:23.000Z"
+        ],
+        [
+          "demo_collections_recovery.features.account_month_features",
+          "demo_collections_recovery.ml.training_propensity",
+          "2026-12-07T18:28:20.348Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_ptp",
+          "demo_collections_recovery.ml.training_propensity",
+          "2026-12-07T18:28:20.348Z"
+        ],
+        [
+          "demo_collections_recovery.features.account_month_features",
+          "demo_collections_recovery.features.account_features",
+          "2026-12-07T18:28:17.056Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_bureau_monthly",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:28:13.297Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_contact_attempt",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:28:13.297Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_ptp",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:28:13.297Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_nach_bounce",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:28:13.297Z"
+        ],
+        [
+          "demo_collections_recovery.gold.dim_account",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:28:13.297Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_dpd_snapshot",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:28:13.297Z"
+        ],
+        [
+          null,
+          "demo_collections_recovery.bronze.event_log_dda39ad2_f388_4c56_8ac4_efc6e570626b",
+          "2026-12-07T18:21:30.052Z"
+        ],
+        [
+          null,
+          "demo_collections_recovery.bronze.event_log_dda39ad2_f388_4c56_8ac4_efc6e570626b",
+          "2026-12-07T18:21:05.005Z"
+        ],
+        [
+          null,
+          "demo_collections_recovery.ml.model_metrics",
+          "2026-12-07T18:15:43.392Z"
+        ],
+        [
+          "demo_collections_recovery.features.account_month_features",
+          "demo_collections_recovery.ml.training_early_warning",
+          "2026-12-07T18:14:42.460Z"
+        ],
+        [
+          "demo_collections_recovery.features.account_month_features",
+          "demo_collections_recovery.ml.training_roll_rate",
+          "2026-12-07T18:14:39.789Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_ptp",
+          "demo_collections_recovery.ml.training_propensity",
+          "2026-12-07T18:14:37.242Z"
+        ],
+        [
+          "demo_collections_recovery.features.account_month_features",
+          "demo_collections_recovery.ml.training_propensity",
+          "2026-12-07T18:14:37.242Z"
+        ],
+        [
+          "demo_collections_recovery.features.account_month_features",
+          "demo_collections_recovery.features.account_features",
+          "2026-12-07T18:14:33.520Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_dpd_snapshot",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:14:29.904Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_contact_attempt",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:14:29.904Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_bureau_monthly",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:14:29.904Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_ptp",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:14:29.904Z"
+        ],
+        [
+          "demo_collections_recovery.gold.fact_nach_bounce",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:14:29.904Z"
+        ],
+        [
+          "demo_collections_recovery.gold.dim_account",
+          "demo_collections_recovery.features.account_month_features",
+          "2026-12-07T18:14:29.904Z"
+        ],
+        [
+          null,
+          "demo_collections_recovery.bronze.event_log_dda39ad2_f388_4c56_8ac4_efc6e570626b",
+          "2026-12-07T18:08:12.227Z"
+        ],
+        [
+          "demo_collections_recovery.silver.dim_legal_case",
+          "demo_collections_recovery.gold.fact_legal_case",
+          "2026-12-07T18:08:11.032Z"
+        ],
+        [
+          null,
+          "demo_collections_recovery.bronze.event_log_dda39ad2_f388_4c56_8ac4_efc6e570626b",
+          "2026-12-07T18:08:10.942Z"
+        ],
+        [
+          "demo_collections_recovery.silver.dim_customer",
+          "demo_collections_recovery.gold.dim_customer",
+          "2026-12-07T18:08:09.037Z"
+        ],
+        [
+          "demo_collections_recovery.silver.dim_account",
+          "demo_collections_recovery.gold.dim_account",
+          "2026-12-07T18:08:08.967Z"
+        ]
+      ]
+    },
+    "column_lineage_pii": {
+      "ok": true,
+      "error": null,
+      "cols": [
+        "source_table_full_name",
+        "source_column_name",
+        "target_table_full_name",
+        "target_column_name",
+        "event_time"
+      ],
+      "rows": [
+        [
+          null,
+          null,
+          "demo_collections_recovery.gold.dim_customer",
+          "aadhaar_synth",
+          "2026-12-07T18:08:09.037Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.gold.dim_customer",
+          "pan_synth",
+          "2026-12-07T18:08:09.037Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.gold.dim_customer",
+          "phone_synth",
+          "2026-12-07T18:08:09.037Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer",
+          "aadhaar_synth",
+          "2026-12-07T18:08:04.973Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer",
+          "phone_synth",
+          "2026-12-07T18:08:04.973Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer",
+          "pan_synth",
+          "2026-12-07T18:08:04.973Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer_scd",
+          "aadhaar_synth",
+          "2026-12-07T18:07:57.122Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer_scd",
+          "pan_synth",
+          "2026-12-07T18:07:57.122Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer_scd",
+          "phone_synth",
+          "2026-12-07T18:07:57.122Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.bronze.customers",
+          "phone_synth",
+          "2026-12-07T18:07:41.194Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.bronze.customers",
+          "aadhaar_synth",
+          "2026-12-07T18:07:41.194Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.bronze.customers",
+          "pan_synth",
+          "2026-12-07T18:07:41.194Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.bronze.customers",
+          "pan_synth",
+          "2026-12-07T18:07:41.056Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.bronze.customers",
+          "aadhaar_synth",
+          "2026-12-07T18:07:41.056Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.bronze.customers",
+          "phone_synth",
+          "2026-12-07T18:07:41.056Z"
+        ],
+        [
+          "demo_collections_recovery.gold.dim_customer",
+          "phone_synth",
+          "demo_collections_recovery.app.v_case_360",
+          "phone_synth",
+          "2026-12-07T18:01:20.579Z"
+        ],
+        [
+          "demo_collections_recovery.gold.dim_customer",
+          "phone_synth",
+          "demo_collections_recovery.app.v_case_360",
+          "phone_synth",
+          "2026-12-07T17:59:56.040Z"
+        ],
+        [
+          "demo_collections_recovery.gold.dim_customer",
+          "phone_synth",
+          "demo_collections_recovery.app.v_customer_pii",
+          "phone_synth",
+          "2026-12-07T17:59:41.517Z"
+        ],
+        [
+          "demo_collections_recovery.gold.dim_customer",
+          "pan_synth",
+          "demo_collections_recovery.app.v_customer_pii",
+          "pan_synth",
+          "2026-12-07T17:59:41.517Z"
+        ],
+        [
+          "demo_collections_recovery.gold.dim_customer",
+          "aadhaar_synth",
+          "demo_collections_recovery.app.v_customer_pii",
+          "aadhaar_synth",
+          "2026-12-07T17:59:41.517Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.gold.dim_customer",
+          "pan_synth",
+          "2026-12-07T17:53:05.917Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.gold.dim_customer",
+          "aadhaar_synth",
+          "2026-12-07T17:53:05.917Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.gold.dim_customer",
+          "phone_synth",
+          "2026-12-07T17:53:05.917Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer",
+          "aadhaar_synth",
+          "2026-12-07T17:53:01.359Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer",
+          "pan_synth",
+          "2026-12-07T17:53:01.359Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer",
+          "phone_synth",
+          "2026-12-07T17:53:01.359Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer_scd",
+          "aadhaar_synth",
+          "2026-12-07T17:52:52.990Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer_scd",
+          "pan_synth",
+          "2026-12-07T17:52:52.990Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.silver.dim_customer_scd",
+          "phone_synth",
+          "2026-12-07T17:52:52.990Z"
+        ],
+        [
+          null,
+          null,
+          "demo_collections_recovery.bronze.customers",
+          "pan_synth",
+          "2026-12-07T17:52:39.779Z"
+        ]
+      ]
+    },
+    "audit_grants": {
+      "ok": true,
+      "error": null,
+      "cols": [
+        "event_time",
+        "actor",
+        "action_name"
+      ],
+      "rows": [
+        [
+          "2026-12-07T18:23:17.287Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T18:18:17.270Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T18:15:41.212Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSecurableAssignments"
+        ],
+        [
+          "2026-12-07T18:15:40.823Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSubentityAssignments"
+        ],
+        [
+          "2026-12-07T18:15:31.118Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSecurableAssignments"
+        ],
+        [
+          "2026-12-07T18:15:30.723Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSubentityAssignments"
+        ],
+        [
+          "2026-12-07T18:15:20.338Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSecurableAssignments"
+        ],
+        [
+          "2026-12-07T18:15:19.933Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSubentityAssignments"
+        ],
+        [
+          "2026-12-07T18:14:47.474Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T18:13:48.454Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T18:13:48.081Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T18:13:47.605Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T18:13:47.363Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T18:13:17.364Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T18:08:17.310Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T18:03:12.590Z",
+          "soumyashree.patra@gmail.com",
+          "getTagPolicy"
+        ],
+        [
+          "2026-12-07T18:03:12.161Z",
+          "soumyashree.patra@gmail.com",
+          "listTagPolicies"
+        ],
+        [
+          "2026-12-07T18:03:12.142Z",
+          "soumyashree.patra@gmail.com",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T18:01:13.078Z",
+          "soumyashree.patra@gmail.com",
+          "getTagPolicy"
+        ],
+        [
+          "2026-12-07T18:01:13.066Z",
+          "soumyashree.patra@gmail.com",
+          "listTagAssignments"
+        ],
+        [
+          "2026-12-07T18:01:06.884Z",
+          "soumyashree.patra@gmail.com",
+          "listTagPolicies"
+        ],
+        [
+          "2026-12-07T18:01:06.324Z",
+          "soumyashree.patra@gmail.com",
+          "listTagPolicies"
+        ],
+        [
+          "2026-12-07T18:00:50.323Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSecurableAssignments"
+        ],
+        [
+          "2026-12-07T18:00:49.926Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSubentityAssignments"
+        ],
+        [
+          "2026-12-07T18:00:39.870Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSecurableAssignments"
+        ],
+        [
+          "2026-12-07T18:00:39.373Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSubentityAssignments"
+        ],
+        [
+          "2026-12-07T18:00:29.528Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSecurableAssignments"
+        ],
+        [
+          "2026-12-07T18:00:29.108Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSubentityAssignments"
+        ],
+        [
+          "2026-12-07T17:59:17.696Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:59:17.355Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:59:17.354Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:58:47.567Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:58:18.134Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:58:17.801Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:58:17.588Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:58:17.262Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:57:47.632Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:57:47.437Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:57:47.339Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:55:17.267Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:54:50.136Z",
+          "soumyashree.patra@gmail.com",
+          "updateDatabaseGrantsForRole"
+        ],
+        [
+          "2026-12-07T17:54:17.627Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:54:17.265Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:53:17.284Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:48:17.416Z",
+          "aed66472-be47-4933-8cc7-7748c8c336a2",
+          "listEntityTagAssignments"
+        ],
+        [
+          "2026-12-07T17:47:18.281Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSubentityAssignments"
+        ],
+        [
+          "2026-12-07T17:47:18.272Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSubentityAssignments"
+        ],
+        [
+          "2026-12-07T17:47:18.109Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSubentityAssignments"
+        ],
+        [
+          "2026-12-07T17:47:18.099Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSubentityAssignments"
+        ],
+        [
+          "2026-12-07T17:47:17.979Z",
+          "soumyashree.patra@gmail.com",
+          "getTagSecurableAssignments"
+        ]
+      ]
+    }
+  }
+}

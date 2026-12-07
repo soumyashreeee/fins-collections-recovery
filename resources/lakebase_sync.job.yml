@@ -1,0 +1,26 @@
+resources:
+  jobs:
+    lakebase_sync:
+      name: collections-lakebase-sync
+      description: Idempotent upsert of worklist/case/ptp/legal serving tables into Lakebase (M8). Skip-friendly if LB down.
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+      tasks:
+        - task_key: sync_lakebase
+          environment_key: sync_env
+          spark_python_task:
+            python_file: ../app/lakebase/sync.py
+      environments:
+        - environment_key: sync_env
+          spec:
+            environment_version: "4"
+            dependencies:
+              - databricks-sdk
+              - databricks-sql-connector
+              - psycopg2-binary
+      queue:
+        enabled: true
+      tags:
+        milestone: m8
+        project: collections-recovery-demo

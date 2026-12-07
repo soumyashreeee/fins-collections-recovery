@@ -1,0 +1,48 @@
+resources:
+  jobs:
+    e2e_demo_refresh:
+      name: collections-e2e-demo-refresh
+      description: >
+        Milestone 9 orchestrator — sequential Free Edition-safe chain:
+        generate synthetic → medallion SDP (full refresh) → batch score → Lakebase sync.
+        Caps concurrent work via run_job chaining (≤1 child job active at a time).
+        Weekly train stays on collections-ml-train (separate).
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      # Job-level failure notifications (email to current user at deploy time)
+      email_notifications:
+        on_failure:
+          - soumyashree.patra@gmail.com
+      tasks:
+        - task_key: generate_synthetic
+          description: Regenerate Volume feeds (seed 42, 50k accounts)
+          run_job_task:
+            job_id: ${resources.jobs.generate_synthetic.id}
+
+        - task_key: medallion_full_refresh
+          description: SDP bronze→silver→gold full refresh (clears Auto Loader dupes)
+          depends_on:
+            - task_key: generate_synthetic
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.collections_medallion.id}
+            full_refresh: true
+
+        - task_key: batch_score
+          description: Score @prod models into gold.score_*
+          depends_on:
+            - task_key: medallion_full_refresh
+          run_job_task:
+            job_id: ${resources.jobs.ml_batch_score.id}
+
+        - task_key: lakebase_sync
+          description: Idempotent gold→Lakebase serving upsert
+          depends_on:
+            - task_key: batch_score
+          run_job_task:
+            job_id: ${resources.jobs.lakebase_sync.id}
+
+      tags:
+        project: collections-recovery-demo
+        milestone: m9
+        aidevkit_project: collections-recovery-demo

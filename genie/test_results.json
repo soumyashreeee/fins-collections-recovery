@@ -1,0 +1,331 @@
+{
+  "space_id": "01f1f25d41bd149794bc0c7878feffce",
+  "n_questions": 12,
+  "n_accurate": 12,
+  "accuracy_pct": 100.0,
+  "results": [
+    {
+      "id": "q01_west_gnpa",
+      "question": "Which circle has the highest GNPA percent as of the November 2025 month-end snapshot (2025-11-28)?",
+      "anomaly": "West GNPA",
+      "conversation_id": "01f1f26e14e812f68670cbd76bc0e7ea",
+      "message_id": "01f1f26e151211b6947df73b26dd07c4",
+      "status": "COMPLETED",
+      "texts": [
+        "As of the November 2025 month-end snapshot, the **WEST** circle has the highest GNPA percent at **2.88%**. The next highest is SOUTH at 2.32%, followed by TN_CIRCLE, EAST, and NORTH. This indicates that asset quality concerns are most pronounced in the WEST circle for this period."
+      ],
+      "sqls": [
+        "SELECT `Circle`, MEASURE(`GNPA Percent`) AS gnpa_pct\nFROM demo_collections_recovery.metrics.portfolio_kpis\nWHERE `Snapshot Date` = DATE '2025-11-28'\nGROUP BY ALL\nORDER BY gnpa_pct DESC"
+      ],
+      "descriptions": [
+        "You want to see the GNPA percent for each collections circle as of the month-end snapshot on November 28, 2025, and identify which circle has the highest GNPA percent."
+      ],
+      "error": null,
+      "combined_text": "As of the November 2025 month-end snapshot, the **WEST** circle has the highest GNPA percent at **2.88%**. The next highest is SOUTH at 2.32%, followed by TN_CIRCLE, EAST, and NORTH. This indicates that asset quality concerns are most pronounced in the WEST circle for this period.\nYou want to see the GNPA percent for each collections circle as of the month-end snapshot on November 28, 2025, and identify which circle has the highest GNPA percent.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "WEST",
+          "West"
+        ]
+      }
+    },
+    {
+      "id": "q02_team_west_02_ptp",
+      "question": "What is the PTP kept rate for TEAM_WEST_02 compared with other field teams?",
+      "anomaly": "TEAM_WEST_02 broken PTP",
+      "conversation_id": "01f1f26e1dfc1aef8493d7b8793f5c11",
+      "message_id": "01f1f26e1e0617f3b4ad2a75743461e3",
+      "status": "COMPLETED",
+      "texts": [
+        "The **PTP kept rate** for TEAM_WEST_02 is **0.18**, which is significantly lower than all other field teams. Other teams have kept rates ranging from **0.58** to **0.59**. This indicates that TEAM_WEST_02 has a much lower promise-to-pay kept rate compared to its peers."
+      ],
+      "sqls": [
+        "SELECT `Team`, MEASURE(`PTP Kept Rate`) AS kept_rate\nFROM demo_collections_recovery.metrics.ptp_kpis\nWHERE `Team` IS NOT NULL\nGROUP BY ALL\nORDER BY kept_rate ASC"
+      ],
+      "descriptions": [
+        "You want to see the promise-to-pay (PTP) kept rate for each field team, including TEAM_WEST_02, and compare them."
+      ],
+      "error": null,
+      "combined_text": "The **PTP kept rate** for TEAM_WEST_02 is **0.18**, which is significantly lower than all other field teams. Other teams have kept rates ranging from **0.58** to **0.59**. This indicates that TEAM_WEST_02 has a much lower promise-to-pay kept rate compared to its peers.\nYou want to see the promise-to-pay (PTP) kept rate for each field team, including TEAM_WEST_02, and compare them.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "TEAM_WEST_02",
+          "18"
+        ]
+      }
+    },
+    {
+      "id": "q03_vendor_outage",
+      "question": "How many VENDOR_OUTAGE contact attempts did VEND_NORTH_01 have?",
+      "anomaly": "vendor outage",
+      "conversation_id": "01f1f26e26f010daad9ef4e399238187",
+      "message_id": "01f1f26e26f814e1a66b76cd61c420f7",
+      "status": "COMPLETED",
+      "texts": [
+        "For vendor **VEND_NORTH_01**, there were **81** contact attempts recorded with the result \"VENDOR_OUTAGE.\" This is the only value shown for this vendor and contact result."
+      ],
+      "sqls": [
+        "SELECT `Vendor`, MEASURE(`Vendor Outage Count`) AS outage_count\nFROM demo_collections_recovery.metrics.contact_ops_kpis\nWHERE `Contact Result` = 'VENDOR_OUTAGE' AND `Vendor` = 'VEND_NORTH_01'\nGROUP BY ALL"
+      ],
+      "descriptions": [
+        "You want to see the total number of contact attempts that resulted in a vendor outage specifically for the vendor VEND_NORTH_01."
+      ],
+      "error": null,
+      "combined_text": "For vendor **VEND_NORTH_01**, there were **81** contact attempts recorded with the result \"VENDOR_OUTAGE.\" This is the only value shown for this vendor and contact result.\nYou want to see the total number of contact attempts that resulted in a vendor outage specifically for the vendor VEND_NORTH_01.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "81",
+          "VEND_NORTH_01"
+        ]
+      }
+    },
+    {
+      "id": "q04_diwali_nach",
+      "question": "How many NACH bounces hit MH and GJ credit card and personal loan accounts during Diwali Oct\u2013Nov 2025?",
+      "anomaly": "Diwali NACH",
+      "conversation_id": "01f1f26e2fe01bf3a1c34494f9da6c9f",
+      "message_id": "01f1f26e2fe914c3be915c6747a1b17a",
+      "status": "COMPLETED",
+      "texts": [
+        "A total of **6,019 NACH bounces** occurred on MH and GJ credit card and personal loan accounts during Diwali (October\u2013November 2025), with a combined bounce amount of **INR 50,903,013.96**. This reflects the bounce activity specifically for the MH_GJ_CC_PL cohort in the requested period."
+      ],
+      "sqls": [
+        "SELECT MEASURE(`Bounce Count`) AS bounce_count, MEASURE(`Bounce Amount`) AS bounce_amount\nFROM demo_collections_recovery.metrics.nach_bounce_kpis\nWHERE `Diwali Story Cohort` = 'MH_GJ_CC_PL'\n  AND `Bounce Date` BETWEEN DATE '2025-10-01' AND DATE '2025-11-30'"
+      ],
+      "descriptions": [
+        "You want to see the total number and total amount of NACH bounces for credit card and personal loan accounts in Maharashtra and Gujarat during the Diwali period from October to November 2025."
+      ],
+      "error": null,
+      "combined_text": "A total of **6,019 NACH bounces** occurred on MH and GJ credit card and personal loan accounts during Diwali (October\u2013November 2025), with a combined bounce amount of **INR 50,903,013.96**. This reflects the bounce activity specifically for the MH_GJ_CC_PL cohort in the requested period.\nYou want to see the total number and total amount of NACH bounces for credit card and personal loan accounts in Maharashtra and Gujarat during the Diwali period from October to November 2025.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "6,019"
+        ]
+      }
+    },
+    {
+      "id": "q05_sma0_mh_roll",
+      "question": "For Maharashtra (MH), what is the SMA-0 flow rate to worse buckets by product for October 2025 month-end transitions (from_month 2025-10-28)? Which product is highest?",
+      "anomaly": "SMA-0 roll / KCC early warning context",
+      "conversation_id": "01f1f26ee2da12e2b77f7256865ba1ff",
+      "message_id": "01f1f26ee2f5155894f01636e3863c5f",
+      "status": "COMPLETED",
+      "texts": [
+        "For Maharashtra (MH) in October 2025 month-end transitions, the **GL (Gold Loan)** product has the highest SMA-0 flow rate to worse buckets at **0.354**. Only the GL product is shown in the data, so it is the top performer for this metric."
+      ],
+      "sqls": [
+        "WITH ranked AS (\n  SELECT `Product`, MEASURE(`Flow Rate SMA0`) AS sma0_flow_rate,\n    RANK() OVER (ORDER BY MEASURE(`Flow Rate SMA0`) DESC) AS rank\n  FROM demo_collections_recovery.metrics.roll_flow_kpis\n  WHERE `State` = 'MH' AND `From Month` = DATE '2025-10-28'\n  GROUP BY ALL\n)\nSELECT `Product`, sma0_flow_rate\nFROM ranked\nWHERE rank = 1"
+      ],
+      "descriptions": [
+        "You want to see the SMA-0 flow rate to worse buckets for each product in Maharashtra for the October 2025 month-end transitions, and identify which product has the highest flow rate."
+      ],
+      "error": null,
+      "combined_text": "You want to see the SMA-0 flow rate to worse buckets for each product in Maharashtra for the month-end transitions of October 2025, and identify which product has the highest flow rate.\nFor Maharashtra (MH) at October 2025 month-end transitions, the **gold loan (GL)** product has the highest SMA-0 flow rate to worse buckets, with a value of **0.354**. This indicates that among all products, GL experienced the greatest proportion of accounts moving from SMA-0 to more delinquent categories during this period.\nWITH ranked AS (\n  SELECT `Product`, MEASURE(`Flow Rate SMA0`) AS sma0_flow_rate,\n    RANK() OVER (ORDER BY MEASURE(`Flow Rate SMA0`) DESC) AS rank\n  FROM demo_collections_recovery.metrics.roll_flow_kpis\n  WHERE `State` = 'MH' AND `From Month` = DATE '2025-10-28'\n  GROUP BY ALL\n)\nSELECT `Product`, sma0_flow_rate\nFROM ranked\nWHERE rank = 1",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present"
+      }
+    },
+    {
+      "id": "q06_lok_adalat_west",
+      "question": "How many Lok Adalat AWARD_CONSENT settlements are in the WEST circle and what settled amount?",
+      "anomaly": "Lok Adalat West",
+      "conversation_id": "01f1f26e41be164f99dc0ffce16473b0",
+      "message_id": "01f1f26e41c814959c379b21517a0e18",
+      "status": "COMPLETED",
+      "texts": [
+        "There are **201 Lok Adalat AWARD_CONSENT settlements** in the **WEST circle**, with a **total settled amount of INR 288,736,334.58**. This is the only data available for the WEST circle and AWARD_CONSENT stage."
+      ],
+      "sqls": [
+        "SELECT `Circle`, MEASURE(`Lok Adalat Awards`) AS awards, MEASURE(`Amount Settled`) AS settled_amount\nFROM demo_collections_recovery.metrics.legal_funnel_kpis\nWHERE `To Stage` = 'AWARD_CONSENT' AND `Circle` = 'WEST'\nGROUP BY ALL"
+      ],
+      "descriptions": [
+        "You want to see the number of Lok Adalat AWARD_CONSENT settlements and the total amount settled specifically for the WEST circle."
+      ],
+      "error": null,
+      "combined_text": "There are **201 Lok Adalat AWARD_CONSENT settlements** in the **WEST circle**, with a **total settled amount of INR 288,736,334.58**. This is the only data available for the WEST circle and AWARD_CONSENT stage.\nYou want to see the number of Lok Adalat AWARD_CONSENT settlements and the total amount settled specifically for the WEST circle.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "201",
+          "WEST"
+        ]
+      }
+    },
+    {
+      "id": "q07_kcc_ews",
+      "question": "Which KCC early-warning districts are tagged and how many accounts in each?",
+      "anomaly": "KCC early warning",
+      "conversation_id": "01f1f26e4ab51e8ea37e7904e073b81e",
+      "message_id": "01f1f26e4abe131f81dd8b05b18b604d",
+      "status": "COMPLETED",
+      "texts": [
+        "The tagged KCC early-warning districts are **AHMEDNAGAR** and **SOLAPUR**. **AHMEDNAGAR** has 39 accounts, while **SOLAPUR** has 31 accounts. AHMEDNAGAR has the highest number of tagged accounts among the early-warning districts."
+      ],
+      "sqls": [
+        "SELECT `kcc_ew_district`, COUNT(*) AS account_count\nFROM `demo_collections_recovery`.`gold`.`dim_account`\nWHERE `kcc_ew_district` IS NOT NULL\nGROUP BY `kcc_ew_district`\nORDER BY account_count DESC"
+      ],
+      "descriptions": [
+        "You want to see the list of KCC early-warning districts that have been tagged along with the number of accounts in each district."
+      ],
+      "error": null,
+      "combined_text": "The tagged KCC early-warning districts are **AHMEDNAGAR** and **SOLAPUR**. **AHMEDNAGAR** has 39 accounts, while **SOLAPUR** has 31 accounts. AHMEDNAGAR has the highest number of tagged accounts among the early-warning districts.\nYou want to see the list of KCC early-warning districts that have been tagged along with the number of accounts in each district.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "AHMEDNAGAR",
+          "SOLAPUR"
+        ]
+      }
+    },
+    {
+      "id": "q08_bucket_counts",
+      "question": "Break down SMA and NPA bucket account counts as of 2025-11-28 month-end.",
+      "anomaly": null,
+      "conversation_id": "01f1f26e51d81718916ddf8569fba31f",
+      "message_id": "01f1f26e51e01bef8d7661cbef283509",
+      "status": "COMPLETED",
+      "texts": [
+        "As of 2025-11-28 month-end, the breakdown of account counts by SMA and NPA buckets is as follows:\n- **CURRENT**: 41,381 accounts\n- **SMA-0**: 4,377 accounts\n- **SMA-1**: 2,259 accounts\n- **SMA-2**: 899 accounts\n- **NPA_SUBSTANDARD**: 1,084 accounts\nThe majority of accounts are in the **CURRENT** bucket, with progressively fewer accounts in higher-risk buckets."
+      ],
+      "sqls": [
+        "SELECT fact_dpd_snapshot.bucket, COUNT(DISTINCT fact_dpd_snapshot.account_id) AS accounts\nFROM demo_collections_recovery.gold.fact_dpd_snapshot AS fact_dpd_snapshot\nWHERE fact_dpd_snapshot.snapshot_grain = 'month_end'\n  AND fact_dpd_snapshot.snapshot_date = DATE '2025-11-28'\nGROUP BY fact_dpd_snapshot.bucket\nORDER BY accounts DESC"
+      ],
+      "descriptions": [
+        "You want to see the number of unique accounts in each SMA and NPA bucket as of the month-end date November 28, 2025."
+      ],
+      "error": null,
+      "combined_text": "As of 2025-11-28 month-end, the breakdown of account counts by SMA and NPA buckets is as follows:\n- **CURRENT**: 41,381 accounts\n- **SMA-0**: 4,377 accounts\n- **SMA-1**: 2,259 accounts\n- **SMA-2**: 899 accounts\n- **NPA_SUBSTANDARD**: 1,084 accounts\nThe majority of accounts are in the **CURRENT** bucket, with progressively fewer accounts in higher-risk buckets.\nYou want to see the number of unique accounts in each SMA and NPA bucket as of the month-end date November 28, 2025.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "SMA-0",
+          "SMA-1",
+          "NPA",
+          "CURRENT"
+        ]
+      }
+    },
+    {
+      "id": "q09_sarfaesi_conversion",
+      "question": "What is the SARFAESI demand notice (DEMAND_13_2) to possession (POSSESSION_13_4) conversion rate?",
+      "anomaly": null,
+      "conversation_id": "01f1f26e5acc1cfbb8846e2be67e7697",
+      "message_id": "01f1f26e5ad61036a4692e9b10d992aa",
+      "status": "COMPLETED",
+      "texts": [
+        "The SARFAESI demand notice to possession conversion rate is **1.0**. This means that 100% of accounts receiving a DEMAND_13_2 notice proceeded to POSSESSION_13_4 under the SARFAESI process in the sample provided."
+      ],
+      "sqls": [
+        "SELECT MEASURE(`Demand To Possession Rate`) AS demand_to_possession_rate\nFROM demo_collections_recovery.metrics.legal_funnel_kpis\nWHERE `Process` = 'SARFAESI'\nGROUP BY ALL"
+      ],
+      "descriptions": [
+        "You want to see the conversion rate from SARFAESI demand notices to possession stages."
+      ],
+      "error": null,
+      "combined_text": "The SARFAESI demand notice to possession conversion rate is **1.0**. This means that 100% of accounts receiving a DEMAND_13_2 notice proceeded to POSSESSION_13_4 under the SARFAESI process in the sample provided.\nYou want to see the conversion rate from SARFAESI demand notices to possession stages.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "DEMAND",
+          "POSSESSION",
+          "%",
+          "rate"
+        ]
+      }
+    },
+    {
+      "id": "q10_cost_to_collect",
+      "question": "What is cost-to-collect for TEAM_WEST_02 versus peer teams?",
+      "anomaly": "TEAM_WEST_02 broken PTP / cost",
+      "conversation_id": "01f1f26e63c01fa39202b40772bb01b0",
+      "message_id": "01f1f26e63ca1510bf99045661fe30e7",
+      "status": "COMPLETED",
+      "texts": [
+        "TEAM_WEST_02 has a **cost-to-collect** of 0.0343, which is significantly higher than all peer teams whose values range from 0.0107 to 0.0110. This indicates TEAM_WEST_02 is much less efficient in collections compared to its peers. \n\nSome of the cost-to-collect values for peer teams are:\n- **TEAM_SOUTH_01:** 0.0110\n- **TEAM_NORTH_01:** 0.0108\n- **TEAM_WEST_01:** 0.0108\n- **TEAM_EAST_01:** 0.0108\n- **TEAM_TN_01:** 0.0107"
+      ],
+      "sqls": [
+        "SELECT `Team`, MEASURE(`Cost To Collect`) AS cost_to_collect\nFROM demo_collections_recovery.metrics.cost_to_collect_kpis\nWHERE `Team` IS NOT NULL\nGROUP BY ALL\nORDER BY cost_to_collect DESC"
+      ],
+      "descriptions": [
+        "You want to see the cost-to-collect metric for each team, including TEAM_WEST_02 and its peer teams, ranked from highest to lowest cost-to-collect."
+      ],
+      "error": null,
+      "combined_text": "TEAM_WEST_02 has a **cost-to-collect** of 0.0343, which is significantly higher than all peer teams whose values range from 0.0107 to 0.0110. This indicates TEAM_WEST_02 is much less efficient in collections compared to its peers. \n\nSome of the cost-to-collect values for peer teams are:\n- **TEAM_SOUTH_01:** 0.0110\n- **TEAM_NORTH_01:** 0.0108\n- **TEAM_WEST_01:** 0.0108\n- **TEAM_EAST_01:** 0.0108\n- **TEAM_TN_01:** 0.0107\nYou want to see the cost-to-collect metric for each team, including TEAM_WEST_02 and its peer teams, ranked from highest to lowest cost-to-collect.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "TEAM_WEST_02"
+        ]
+      }
+    },
+    {
+      "id": "q11_gnpa_by_circle",
+      "question": "Show NPA percent and collection-efficiency proxy by circle for November 2025 month-end.",
+      "anomaly": "West GNPA / efficiency",
+      "conversation_id": "01f1f26e6cbd18c6ac44f9321ec65d49",
+      "message_id": "01f1f26e6cc6155f9ab1738b93660333",
+      "status": "COMPLETED",
+      "texts": [
+        "For November 2025 month-end, the **NPA percent** and **collection-efficiency proxy** by circle are as follows:\n- **EAST:** NPA percent 1.25%, collection-efficiency proxy 79.8%\n- **NORTH:** NPA percent 1.37%, collection-efficiency proxy 81.0%\n- **SOUTH:** NPA percent 1.29%, collection-efficiency proxy 80.1%\n- **TN_CIRCLE:** NPA percent 1.31%, collection-efficiency proxy 79.7%\n- **WEST:** NPA percent 4.35%, collection-efficiency proxy 76.8%\n\nThe WEST circle stands out with a significantly higher NPA percent and lower collection-efficiency proxy compared to other circles."
+      ],
+      "sqls": [
+        "SELECT `Circle`, MEASURE(`NPA Percent`) AS npa_percent, MEASURE(`Collection Efficiency Proxy`) AS collection_efficiency_proxy\nFROM demo_collections_recovery.metrics.portfolio_kpis\nWHERE `Snapshot Date` = DATE '2025-11-28'\nGROUP BY ALL\nORDER BY `Circle` ASC"
+      ],
+      "descriptions": [
+        "You want to see the NPA percent and collection-efficiency proxy for each circle as of the end of November 2025."
+      ],
+      "error": null,
+      "combined_text": "For November 2025 month-end, the **NPA percent** and **collection-efficiency proxy** by circle are as follows:\n- **EAST:** NPA percent 1.25%, collection-efficiency proxy 79.8%\n- **NORTH:** NPA percent 1.37%, collection-efficiency proxy 81.0%\n- **SOUTH:** NPA percent 1.29%, collection-efficiency proxy 80.1%\n- **TN_CIRCLE:** NPA percent 1.31%, collection-efficiency proxy 79.7%\n- **WEST:** NPA percent 4.35%, collection-efficiency proxy 76.8%\n\nThe WEST circle stands out with a significantly higher NPA percent and lower collection-efficiency proxy compared to other circles.\nYou want to see the NPA percent and collection-efficiency proxy for each circle as of the end of November 2025.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "WEST",
+          "collection"
+        ]
+      }
+    },
+    {
+      "id": "q12_legal_process_mix",
+      "question": "How many legal cases are currently in DRT versus SARFAESI versus Lok Adalat (LOK_ADALAT)?",
+      "anomaly": null,
+      "conversation_id": "01f1f26e779c1c3da506643dd0b37f74",
+      "message_id": "01f1f26e77a517a0982213147c8126f9",
+      "status": "COMPLETED",
+      "texts": [
+        "There are **3,916 legal cases** in SARFAESI, **673 cases** in DRT, and **201 cases** in Lok Adalat (LOK_ADALAT) as of the latest snapshot. SARFAESI has the highest number of cases among the three processes."
+      ],
+      "sqls": [
+        "SELECT `process`, COUNT(`case_id`) AS case_count\nFROM `demo_collections_recovery`.`gold`.`fact_legal_case`\nWHERE `process` IS NOT NULL\nGROUP BY `process`\nORDER BY case_count DESC"
+      ],
+      "descriptions": [
+        "You want to see the number of legal cases currently active in each legal process category: DRT, SARFAESI, and Lok Adalat."
+      ],
+      "error": null,
+      "combined_text": "There are **3,916 legal cases** in SARFAESI, **673 cases** in DRT, and **201 cases** in Lok Adalat (LOK_ADALAT) as of the latest snapshot. SARFAESI has the highest number of cases among the three processes.\nYou want to see the number of legal cases currently active in each legal process category: DRT, SARFAESI, and Lok Adalat.",
+      "grade": {
+        "accurate": true,
+        "reason": "expected signals present",
+        "matched": [
+          "SARFAESI",
+          "DRT",
+          "LOK"
+        ]
+      }
+    }
+  ]
+}

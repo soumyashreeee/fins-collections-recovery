@@ -1,0 +1,30 @@
+resources:
+  jobs:
+    ml_batch_score:
+      name: collections-ml-batch-score
+      description: >
+        Milestone 6 — batch score @prod propensity / roll-rate / early-warning
+        models into gold.score_* (and gold.score_account). Serverless STANDARD.
+      max_concurrent_runs: 1
+      performance_target: STANDARD
+      tasks:
+        - task_key: batch_score
+          description: Score features.account_features → gold.score_*
+          notebook_task:
+            notebook_path: ../ml/batch_score.py
+          environment_key: ml_score_env
+
+      environments:
+        - environment_key: ml_score_env
+          spec:
+            environment_version: "4"
+            dependencies:
+              - scikit-learn==1.5.2
+              - xgboost==2.1.3
+              - mlflow==2.19.0
+              - pandas==2.2.3
+              - numpy==1.26.4
+      tags:
+        project: collections-recovery-demo
+        milestone: m6
+        aidevkit_project: collections-recovery-demo

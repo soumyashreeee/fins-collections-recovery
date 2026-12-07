@@ -1,0 +1,39 @@
+# Indian Bank Collections & Recovery Demo — Declarative Automation Bundle
+# Free Edition: serverless only; 1× SQL warehouse 2X-Small; no classic clusters.
+bundle:
+  name: collections-recovery-demo
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog for the demo
+    default: demo_collections_recovery
+  warehouse_id:
+    description: "Shared serverless SQL warehouse (FE limit 1x 2X-Small)"
+    default: c51274e45c15c41f
+  lakebase_project_id:
+    description: "Lakebase Autoscaling project id (RFC1123; display_name demo_collections_lb)"
+    default: demo-collections-lb
+  n_accounts:
+    description: Synthetic account count
+    default: "50000"
+  seed:
+    description: RNG seed for reproducible synthetic data
+    default: "42"
+
+workspace:
+  root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+targets:
+  dev:
+    default: true
+    mode: development
+    variables:
+      catalog: demo_collections_recovery
+
+  demo:
+    mode: production
+    variables:
+      catalog: demo_collections_recovery

@@ -1,0 +1,54 @@
+{
+  "compliance_wait_5": [
+    [
+      "false",
+      "XXXX-XXXX-9012",
+      "XXXXXX234F"
+    ]
+  ],
+  "compliance_wait_15": [
+    [
+      "false",
+      "XXXX-XXXX-9012",
+      "XXXXXX234F"
+    ]
+  ],
+  "compliance_wait_30": [
+    [
+      "false",
+      "XXXX-XXXX-9012",
+      "XXXXXX234F"
+    ]
+  ],
+  "agent": {
+    "membership_filter": [
+      [
+        "false",
+        "true",
+        "true"
+      ]
+    ],
+    "queue": [
+      [
+        "EAST",
+        "4475"
+      ],
+      [
+        "NORTH",
+        "13035"
+      ],
+      [
+        "SOUTH",
+        "8748"
+      ],
+      [
+        "TN_CIRCLE",
+        "9746"
+      ],
+      [
+        "WEST",
+        "13996"
+      ]
+    ]
+  }
+}

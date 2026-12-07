@@ -1,0 +1,17 @@
+resources:
+  jobs:
+    medallion_refresh:
+      name: collections-medallion-refresh
+      description: >
+        Milestone 2 triggered refresh of the single Lakeflow SDP
+        bronze→silver→gold medallion pipeline (Free Edition: one active pipeline).
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: sdp_update
+          description: Triggered SDP pipeline update
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.collections_medallion.id}
+            full_refresh: false
+      tags:
+        project: collections-recovery-demo
+        milestone: m2

@@ -1,0 +1,303 @@
+{
+  "datasets": [
+    {
+      "name": "ds_model_metrics",
+      "displayName": "Registered model metrics",
+      "queryLines": [
+        "SELECT model_name, model_version, framework,\n",
+        "  auc, average_precision AS pr_auc, brier_score,\n",
+        "  n_rows, pos_rate, trained_at,\n",
+        "  CASE WHEN auc IS NOT NULL THEN 'LIVE' ELSE 'PENDING' END AS status\n",
+        "FROM demo_collections_recovery.ml.model_metrics\n",
+        "ORDER BY model_name"
+      ]
+    },
+    {
+      "name": "ds_score_dist",
+      "displayName": "Score distributions",
+      "queryLines": [
+        "SELECT\n",
+        "  CASE\n",
+        "    WHEN score_propensity < 0.2 THEN '0.0-0.2'\n",
+        "    WHEN score_propensity < 0.4 THEN '0.2-0.4'\n",
+        "    WHEN score_propensity < 0.6 THEN '0.4-0.6'\n",
+        "    WHEN score_propensity < 0.8 THEN '0.6-0.8'\n",
+        "    ELSE '0.8-1.0'\n",
+        "  END AS propensity_bin,\n",
+        "  COUNT(*) AS accounts,\n",
+        "  AVG(score_propensity) AS avg_propensity,\n",
+        "  AVG(score_roll_rate) AS avg_roll_rate,\n",
+        "  AVG(score_early_warning) AS avg_ews\n",
+        "FROM demo_collections_recovery.gold.score_account\n",
+        "GROUP BY 1\n",
+        "ORDER BY 1"
+      ]
+    },
+    {
+      "name": "ds_score_by_circle",
+      "displayName": "Mean scores by circle",
+      "queryLines": [
+        "SELECT a.circle,\n",
+        "  COUNT(*) AS accounts,\n",
+        "  AVG(s.score_propensity) AS avg_propensity,\n",
+        "  AVG(s.score_roll_rate) AS avg_roll_rate,\n",
+        "  AVG(s.score_early_warning) AS avg_ews,\n",
+        "  AVG(s.dialer_priority) AS avg_dialer_priority\n",
+        "FROM demo_collections_recovery.gold.score_account s\n",
+        "JOIN demo_collections_recovery.gold.dim_account a ON s.account_id = a.account_id\n",
+        "GROUP BY a.circle\n",
+        "ORDER BY avg_ews DESC"
+      ]
+    },
+    {
+      "name": "ds_top_dialer",
+      "displayName": "Top dialer priority sample",
+      "queryLines": [
+        "SELECT s.account_id, a.circle, a.product_code,\n",
+        "  s.score_propensity, s.score_roll_rate, s.score_early_warning, s.dialer_priority\n",
+        "FROM demo_collections_recovery.gold.score_account s\n",
+        "JOIN demo_collections_recovery.gold.dim_account a ON s.account_id = a.account_id\n",
+        "ORDER BY s.dialer_priority DESC\n",
+        "LIMIT 50"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "model",
+      "displayName": "Model Monitoring",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "hdr",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Model Monitoring\n",
+                "\n",
+                "Live AUC / AP / Brier from `ml.model_metrics` (propensity **0.771**, roll **0.885**, EWS **0.920**) plus score distributions from `gold.score_*` (50k accounts)."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "tbl_models",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_model_metrics",
+                  "fields": [
+                    {"name": "model_name", "expression": "`model_name`"},
+                    {"name": "model_version", "expression": "`model_version`"},
+                    {"name": "auc", "expression": "`auc`"},
+                    {"name": "pr_auc", "expression": "`pr_auc`"},
+                    {"name": "brier_score", "expression": "`brier_score`"},
+                    {"name": "status", "expression": "`status`"}
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {"fieldName": "model_name", "displayName": "Model"},
+                  {"fieldName": "model_version", "displayName": "Version"},
+                  {"fieldName": "auc", "displayName": "AUC"},
+                  {"fieldName": "pr_auc", "displayName": "AP / PR-AUC"},
+                  {"fieldName": "brier_score", "displayName": "Brier"},
+                  {"fieldName": "status", "displayName": "Status"}
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Registered models (@prod)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 12,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_propensity",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_score_dist",
+                  "fields": [
+                    {"name": "propensity_bin", "expression": "`propensity_bin`"},
+                    {"name": "sum(accounts)", "expression": "SUM(`accounts`)"}
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "propensity_bin",
+                  "scale": {"type": "categorical"}
+                },
+                "y": {
+                  "fieldName": "sum(accounts)",
+                  "scale": {"type": "quantitative"},
+                  "displayName": "Accounts",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {"type": "max", "places": 0}
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Propensity-to-pay score distribution"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_circle_scores",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_score_by_circle",
+                  "fields": [
+                    {"name": "circle", "expression": "`circle`"},
+                    {"name": "avg(avg_ews)", "expression": "AVG(`avg_ews`)"}
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "circle",
+                  "scale": {"type": "categorical"}
+                },
+                "y": {
+                  "fieldName": "avg(avg_ews)",
+                  "scale": {"type": "quantitative"},
+                  "displayName": "Mean EWS score",
+                  "format": {
+                    "type": "number",
+                    "decimalPlaces": {"type": "exact", "places": 3}
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Early-warning score by circle"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "tbl_dialer",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_top_dialer",
+                  "fields": [
+                    {"name": "account_id", "expression": "`account_id`"},
+                    {"name": "circle", "expression": "`circle`"},
+                    {"name": "product_code", "expression": "`product_code`"},
+                    {"name": "score_propensity", "expression": "`score_propensity`"},
+                    {"name": "score_roll_rate", "expression": "`score_roll_rate`"},
+                    {"name": "score_early_warning", "expression": "`score_early_warning`"},
+                    {"name": "dialer_priority", "expression": "`dialer_priority`"}
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {"fieldName": "account_id", "displayName": "Account"},
+                  {"fieldName": "circle", "displayName": "Circle"},
+                  {"fieldName": "product_code", "displayName": "Product"},
+                  {"fieldName": "score_propensity", "displayName": "Propensity"},
+                  {"fieldName": "score_roll_rate", "displayName": "Roll"},
+                  {"fieldName": "score_early_warning", "displayName": "EWS"},
+                  {"fieldName": "dialer_priority", "displayName": "Dialer priority"}
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Top dialer-priority accounts (sample)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 11,
+            "width": 12,
+            "height": 5
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {"light": "#F5F8FA", "dark": "#0F171D"},
+      "widgetBackgroundColor": {"light": "#FFFFFF", "dark": "#152028"},
+      "widgetBorderColor": {"light": "#FFFFFF", "dark": "#152028"},
+      "fontColor": {"light": "#0B1F2A", "dark": "#E8EEF2"},
+      "selectionColor": {"light": "#1F6A8A", "dark": "#5ADBFF"},
+      "visualizationColors": [
+        "#0B3A5B",
+        "#1F6A8A",
+        "#3C9A9A",
+        "#E8A838",
+        "#C75B39",
+        "#5C7A8A",
+        "#2E8B57"
+      ],
+      "widgetHeaderAlignment": "LEFT",
+      "fontFamily": "IBM Plex Sans",
+      "widgetCornerRadius": 8
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "app_url": "https://collections-workbench-1788071229250230.aws.databricksapps.com",
+  "app_name": "collections-workbench",
+  "app_status": "RUNNING",
+  "local_e2e": {
+    "serving": "lakebase",
+    "persona_masking": {
+      "manager_phone": "XXXXXX1262",
+      "compliance_phone": "7773011262"
+    },
+    "ptp_create": "PTP-APP-4b563c65e8",
+    "legal_advance": "DEMAND_13_2 -> POSSESSION_13_4 on ACC-0003281",
+    "copilot_ta": true,
+    "guardrail_after_hours": true,
+    "lakebase_sync_counts": {
+      "lb_agent_queue": 5000,
+      "lb_case_snapshot": 8000,
+      "lb_open_ptp": 15000,
+      "lb_legal_timeline": 12117
+    },
+    "sync_job_id": 348861126681930
+  },
+  "screenshots": [
+    "media/app/01-manager-pulse.png",
+    "media/app/02-case-workbench.png",
+    "media/app/03-account-360-tamil.png",
+    "media/app/04-persona-compliance-pii.png",
+    "media/app/05-legal-stage-board.png",
+    "media/app/06-copilot-tamil.png",
+    "media/app/07-copilot-guardrail.png",
+    "media/app/08-manager-kpis-final.png"
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "datasets": [
+    {
+      "name": "ds_funnel",
+      "displayName": "SARFAESI stage funnel",
+      "queryLines": [
+        "SELECT to_stage AS stage,\n",
+        "  CASE to_stage\n",
+        "    WHEN 'DEMAND_13_2' THEN 1\n",
+        "    WHEN 'POSSESSION_13_4' THEN 2\n",
+        "    WHEN 'SALE_NOTICE' THEN 3\n",
+        "    WHEN 'SALE_COMPLETED' THEN 4\n",
+        "    ELSE 9 END AS stage_order,\n",
+        "  COUNT(DISTINCT case_id) AS cases\n",
+        "FROM fact_legal_stage_event\n",
+        "WHERE process = 'SARFAESI'\n",
+        "  AND to_stage IN ('DEMAND_13_2','POSSESSION_13_4','SALE_NOTICE','SALE_COMPLETED')\n",
+        "GROUP BY to_stage\n",
+        "ORDER BY stage_order"
+      ]
+    },
+    {
+      "name": "ds_lok",
+      "displayName": "Lok Adalat settle cluster",
+      "queryLines": [
+        "SELECT circle, state_code, product_code,\n",
+        "  COUNT(*) AS awards,\n",
+        "  SUM(amount_claimed) AS claimed,\n",
+        "  SUM(amount_settled) AS settled,\n",
+        "  SUM(amount_settled) / NULLIF(SUM(amount_claimed), 0) AS recovery_rate\n",
+        "FROM fact_legal_stage_event\n",
+        "WHERE to_stage = 'AWARD_CONSENT'\n",
+        "GROUP BY circle, state_code, product_code"
+      ]
+    },
+    {
+      "name": "ds_legal_cases",
+      "displayName": "Legal cases by process",
+      "queryLines": [
+        "SELECT process, current_stage, circle, status,\n",
+        "  COUNT(*) AS case_count,\n",
+        "  SUM(sanctioned_amount) AS sanctioned\n",
+        "FROM fact_legal_case\n",
+        "GROUP BY process, current_stage, circle, status"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "legal",
+      "displayName": "Legal Funnel",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "hdr",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Legal Recovery Funnel\n",
+                "\n",
+                "SARFAESI stage conversion plus Lok Adalat WEST settle cluster lifting recovery."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "flt_circle",
+            "queries": [
+              {
+                "name": "flt_circle_q",
+                "query": {
+                  "datasetName": "ds_lok",
+                  "fields": [
+                    {
+                      "name": "circle",
+                      "expression": "`circle`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "circle",
+                    "displayName": "Circle",
+                    "queryName": "flt_circle_q"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Circle"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "flt_process",
+            "queries": [
+              {
+                "name": "flt_process_q",
+                "query": {
+                  "datasetName": "ds_legal_cases",
+                  "fields": [
+                    {
+                      "name": "process",
+                      "expression": "`process`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "process",
+                    "displayName": "Process",
+                    "queryName": "flt_process_q"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Process"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "flt_status",
+            "queries": [
+              {
+                "name": "flt_status_q",
+                "query": {
+                  "datasetName": "ds_legal_cases",
+                  "fields": [
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "status",
+                    "displayName": "Status",
+                    "queryName": "flt_status_q"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Status"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_awards",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_lok",
+                  "fields": [
+                    {
+                      "name": "sum(awards)",
+                      "expression": "SUM(`awards`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(awards)",
+                  "displayName": "Lok Adalat Awards",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Lok Adalat Awards"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_settled",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_lok",
+                  "fields": [
+                    {
+                      "name": "sum(settled)",
+                      "expression": "SUM(`settled`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(settled)",
+                  "displayName": "Settled Amount",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "INR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Settled Amount"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 4,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_recovery",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_lok",
+                  "fields": [
+                    {
+                      "name": "avg(recovery_rate)",
+                      "expression": "AVG(`recovery_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(recovery_rate)",
+                  "displayName": "Recovery Rate",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Recovery Rate"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 4,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "fun_sarfaesi",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_funnel",
+                  "fields": [
+                    {
+                      "name": "stage",
+                      "expression": "`stage`"
+                    },
+                    {
+                      "name": "cases",
+                      "expression": "`cases`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "funnel",
+              "encodings": {
+                "x": {
+                  "fieldName": "stage"
+                },
+                "y": {
+                  "fieldName": "cases",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "cases"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "SARFAESI stage funnel"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_lok",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_lok",
+                  "fields": [
+                    {
+                      "name": "circle",
+                      "expression": "`circle`"
+                    },
+                    {
+                      "name": "sum(awards)",
+                      "expression": "SUM(`awards`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "circle",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(awards)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Lok Adalat awards by circle",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Lok Adalat awards by circle"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 7,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "tbl_lok",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_lok",
+                  "fields": [
+                    {
+                      "name": "circle",
+                      "expression": "`circle`"
+                    },
+                    {
+                      "name": "state_code",
+                      "expression": "`state_code`"
+                    },
+                    {
+                      "name": "product_code",
+                      "expression": "`product_code`"
+                    },
+                    {
+                      "name": "awards",
+                      "expression": "`awards`"
+                    },
+                    {
+                      "name": "settled",
+                      "expression": "`settled`"
+                    },
+                    {
+                      "name": "recovery_rate",
+                      "expression": "`recovery_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "circle",
+                    "displayName": "circle"
+                  },
+                  {
+                    "fieldName": "state_code",
+                    "displayName": "state_code"
+                  },
+                  {
+                    "fieldName": "product_code",
+                    "displayName": "product_code"
+                  },
+                  {
+                    "fieldName": "awards",
+                    "displayName": "awards"
+                  },
+                  {
+                    "fieldName": "settled",
+                    "displayName": "settled"
+                  },
+                  {
+                    "fieldName": "recovery_rate",
+                    "displayName": "recovery_rate"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Lok Adalat settle detail"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 12,
+            "height": 5
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#F5F8FA",
+        "dark": "#0F171D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#152028"
+      },
+      "widgetBorderColor": {
+        "light": "#FFFFFF",
+        "dark": "#152028"
+      },
+      "fontColor": {
+        "light": "#0B1F2A",
+        "dark": "#E8EEF2"
+      },
+      "selectionColor": {
+        "light": "#1F6A8A",
+        "dark": "#5ADBFF"
+      },
+      "visualizationColors": [
+        "#0B3A5B",
+        "#1F6A8A",
+        "#3C9A9A",
+        "#E8A838",
+        "#C75B39",
+        "#5C7A8A",
+        "#2E8B57"
+      ],
+      "widgetHeaderAlignment": "LEFT",
+      "fontFamily": "IBM Plex Sans",
+      "widgetCornerRadius": 8
+    }
+  }
+}

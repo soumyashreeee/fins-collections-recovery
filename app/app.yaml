@@ -1,0 +1,23 @@
+command:
+  - python
+  - main.py
+
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: LAKEBASE_ENDPOINT
+    value: projects/demo-collections-lb/branches/production/endpoints/primary
+  - name: PGHOST
+    value: ep-round-hall-d892xc17.database.us-east-2.cloud.databricks.com
+  - name: PGDATABASE
+    value: databricks_postgres
+  - name: PGPORT
+    value: "5432"
+  - name: PGSSLMODE
+    value: require
+  - name: COLLECTIONS_COPILOT_FM_ENDPOINT
+    value: databricks-meta-llama-3-3-70b-instruct
+  - name: MLFLOW_TRACKING_URI
+    value: databricks
+  - name: MLFLOW_REGISTRY_URI
+    value: databricks-uc

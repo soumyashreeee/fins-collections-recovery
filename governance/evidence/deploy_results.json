@@ -1,0 +1,1418 @@
+[
+  {
+    "file": "00_persona_map.sql",
+    "i": 1,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE TABLE IF NOT EXISTS demo_collections_recovery.governance_demo.demo_persona_map ( principal STRING NOT NULL, perso"
+  },
+  {
+    "file": "00_persona_map.sql",
+    "i": 2,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "DELETE FROM demo_collections_recovery.governance_demo.demo_persona_map WHERE principal = current_user()"
+  },
+  {
+    "file": "00_persona_map.sql",
+    "i": 3,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "INSERT INTO demo_collections_recovery.governance_demo.demo_persona_map VALUES (current_user(), 'none', 'default - no per"
+  },
+  {
+    "file": "01_mask_udfs.sql",
+    "i": 1,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE SCHEMA IF NOT EXISTS demo_collections_recovery.governance_demo COMMENT 'Governance policies, dual-view demos, per"
+  },
+  {
+    "file": "01_mask_udfs.sql",
+    "i": 2,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE FUNCTION demo_collections_recovery.governance_demo.is_compliance() RETURNS BOOLEAN COMMENT 'TRUE when "
+  },
+  {
+    "file": "01_mask_udfs.sql",
+    "i": 3,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE FUNCTION demo_collections_recovery.governance_demo.is_agent_only() RETURNS BOOLEAN COMMENT 'TRUE when "
+  },
+  {
+    "file": "01_mask_udfs.sql",
+    "i": 4,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE FUNCTION demo_collections_recovery.governance_demo.is_executive_only() RETURNS BOOLEAN COMMENT 'TRUE w"
+  },
+  {
+    "file": "01_mask_udfs.sql",
+    "i": 5,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE FUNCTION demo_collections_recovery.governance_demo.mask_aadhaar(aadhaar STRING) RETURNS STRING COMMENT"
+  },
+  {
+    "file": "01_mask_udfs.sql",
+    "i": 6,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE FUNCTION demo_collections_recovery.governance_demo.mask_pan(pan STRING) RETURNS STRING COMMENT 'Mask P"
+  },
+  {
+    "file": "01_mask_udfs.sql",
+    "i": 7,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE FUNCTION demo_collections_recovery.governance_demo.mask_phone(phone STRING) RETURNS STRING COMMENT 'Ma"
+  },
+  {
+    "file": "01_mask_udfs.sql",
+    "i": 8,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE FUNCTION demo_collections_recovery.governance_demo.mask_customer_name(customer_name STRING) RETURNS ST"
+  },
+  {
+    "file": "02_row_filters.sql",
+    "i": 1,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_circle(circle STRING) RETURNS BOOL"
+  },
+  {
+    "file": "02_row_filters.sql",
+    "i": 2,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_team(assigned_team STRING) RETURNS"
+  },
+  {
+    "file": "03_app_views.sql",
+    "i": 1,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE SCHEMA IF NOT EXISTS demo_collections_recovery.app COMMENT 'Secured views for App / personas'"
+  },
+  {
+    "file": "03_app_views.sql",
+    "i": 2,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE TABLE IF NOT EXISTS demo_collections_recovery.gold.action_log ( action_id STRING, account_id STRING, actor_user S"
+  },
+  {
+    "file": "03_app_views.sql",
+    "i": 3,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE VIEW demo_collections_recovery.app.v_customer AS SELECT c.customer_id, demo_collections_recovery.gover"
+  },
+  {
+    "file": "03_app_views.sql",
+    "i": 4,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE VIEW demo_collections_recovery.app.v_customer_pii AS SELECT c.customer_id, c.customer_name, c.aadhaar_"
+  },
+  {
+    "file": "03_app_views.sql",
+    "i": 5,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE VIEW demo_collections_recovery.app.v_agent_queue AS SELECT a.account_id, a.customer_id, demo_collectio"
+  },
+  {
+    "file": "03_app_views.sql",
+    "i": 6,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE VIEW demo_collections_recovery.app.v_case_360 AS SELECT a.account_id, a.customer_id, demo_collections_"
+  },
+  {
+    "file": "03_app_views.sql",
+    "i": 7,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE VIEW demo_collections_recovery.app.v_account_scores AS SELECT a.account_id, a.customer_id, a.product_c"
+  },
+  {
+    "file": "04_governed_table_masks.sql",
+    "i": 1,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE TABLE demo_collections_recovery.governance_demo.dim_customer_pii USING DELTA COMMENT 'Governed custome"
+  },
+  {
+    "file": "04_governed_table_masks.sql",
+    "i": 2,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.governance_demo.dim_customer_pii ALTER COLUMN aadhaar_synth SET MASK demo_collecti"
+  },
+  {
+    "file": "04_governed_table_masks.sql",
+    "i": 3,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.governance_demo.dim_customer_pii ALTER COLUMN pan_synth SET MASK demo_collections_"
+  },
+  {
+    "file": "04_governed_table_masks.sql",
+    "i": 4,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.governance_demo.dim_customer_pii ALTER COLUMN phone_synth SET MASK demo_collection"
+  },
+  {
+    "file": "04_governed_table_masks.sql",
+    "i": 5,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.governance_demo.dim_customer_pii SET ROW FILTER demo_collections_recovery.governan"
+  },
+  {
+    "file": "04_governed_table_masks.sql",
+    "i": 6,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE VIEW demo_collections_recovery.governance_demo.v_customer_masked AS SELECT customer_id, demo_collectio"
+  },
+  {
+    "file": "04_governed_table_masks.sql",
+    "i": 7,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE VIEW demo_collections_recovery.governance_demo.v_customer_unmasked AS SELECT customer_id, customer_nam"
+  },
+  {
+    "file": "04_governed_table_masks.sql",
+    "i": 8,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "CREATE OR REPLACE VIEW demo_collections_recovery.governance_demo.v_persona_contrast AS SELECT 'as_caller' AS lens, is_me"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 1,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE CATALOG ON CATALOG demo_collections_recovery TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 2,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE CATALOG ON CATALOG demo_collections_recovery TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 3,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE CATALOG ON CATALOG demo_collections_recovery TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 4,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE CATALOG ON CATALOG demo_collections_recovery TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 5,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE CATALOG ON CATALOG demo_collections_recovery TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 6,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.bronze TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 7,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.bronze TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 8,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.silver TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 9,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.silver TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 10,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.gold TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 11,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.gold TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 12,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.gold TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 13,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.gold TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 14,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.gold TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 15,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.gold TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 16,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.gold TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 17,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.gold TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 18,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.gold TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 19,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON TABLE demo_collections_recovery.gold.action_log TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 20,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT MODIFY ON TABLE demo_collections_recovery.gold.action_log TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 21,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT MODIFY ON TABLE demo_collections_recovery.gold.action_log TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 22,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT MODIFY ON TABLE demo_collections_recovery.gold.action_log TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 23,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.metrics TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 24,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.metrics TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 25,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.metrics TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 26,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.metrics TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 27,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.metrics TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 28,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.metrics TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 29,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.metrics TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 30,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.metrics TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 31,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.features TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 32,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.features TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 33,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.features TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 34,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.features TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 35,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.ml TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 36,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.ml TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 37,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.ml TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 38,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.ml TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 39,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.ml TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 40,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.ml TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 41,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.ml TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 42,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.ml TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 43,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.governance_demo TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 44,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.governance_demo TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 45,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.governance_demo TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 46,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.governance_demo TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 47,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.governance_demo TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 48,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.governance_demo TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 49,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.governance_demo TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 50,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.governance_demo TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 51,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.governance_demo TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 52,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON SCHEMA demo_collections_recovery.governance_demo TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 53,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_compliance TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e1"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 54,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_compliance TO `0658c2c7-656f-44a6-b516-c4fec24025"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 55,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_compliance TO `bd093b90-2146-4125-a074-712590e3b4"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 56,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_compliance TO `abf154bb-4b34-449b-8c2f-d165c865b4"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 57,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_compliance TO `7833fb8d-8916-4919-8a0d-ba387e7246"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 58,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_agent_only TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e1"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 59,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_agent_only TO `0658c2c7-656f-44a6-b516-c4fec24025"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 60,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_agent_only TO `bd093b90-2146-4125-a074-712590e3b4"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 61,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_agent_only TO `abf154bb-4b34-449b-8c2f-d165c865b4"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 62,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_agent_only TO `7833fb8d-8916-4919-8a0d-ba387e7246"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 63,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_executive_only TO `8d6a0454-cbe0-4a3e-ac3a-276ab1"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 64,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_executive_only TO `0658c2c7-656f-44a6-b516-c4fec2"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 65,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_executive_only TO `bd093b90-2146-4125-a074-712590"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 66,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_executive_only TO `abf154bb-4b34-449b-8c2f-d165c8"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 67,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.is_executive_only TO `7833fb8d-8916-4919-8a0d-ba387e"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 68,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_aadhaar TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e10"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 69,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_aadhaar TO `0658c2c7-656f-44a6-b516-c4fec240253"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 70,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_aadhaar TO `bd093b90-2146-4125-a074-712590e3b4a"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 71,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_aadhaar TO `abf154bb-4b34-449b-8c2f-d165c865b4c"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 72,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_aadhaar TO `7833fb8d-8916-4919-8a0d-ba387e72463"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 73,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_pan TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 74,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_pan TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 75,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_pan TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 76,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_pan TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 77,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_pan TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 78,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_phone TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 79,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_phone TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 80,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_phone TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 81,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_phone TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 82,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_phone TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 83,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_customer_name TO `8d6a0454-cbe0-4a3e-ac3a-276ab"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 84,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_customer_name TO `0658c2c7-656f-44a6-b516-c4fec"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 85,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_customer_name TO `bd093b90-2146-4125-a074-71259"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 86,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_customer_name TO `abf154bb-4b34-449b-8c2f-d165c"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 87,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.mask_customer_name TO `7833fb8d-8916-4919-8a0d-ba387"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 88,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_circle TO `8d6a0454-cbe0-4a3e-ac3a-"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 89,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_circle TO `0658c2c7-656f-44a6-b516-"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 90,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_circle TO `bd093b90-2146-4125-a074-"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 91,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_circle TO `abf154bb-4b34-449b-8c2f-"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 92,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_circle TO `7833fb8d-8916-4919-8a0d-"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 93,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_team TO `8d6a0454-cbe0-4a3e-ac3a-27"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 94,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_team TO `0658c2c7-656f-44a6-b516-c4"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 95,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_team TO `bd093b90-2146-4125-a074-71"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 96,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_team TO `abf154bb-4b34-449b-8c2f-d1"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 97,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT EXECUTE ON FUNCTION demo_collections_recovery.governance_demo.row_filter_agent_team TO `7833fb8d-8916-4919-8a0d-ba"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 98,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.app TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 99,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.app TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 100,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.app TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 101,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.app TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 102,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT USE SCHEMA ON SCHEMA demo_collections_recovery.app TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 103,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_customer TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 104,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_customer TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 105,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_customer TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 106,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_customer TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 107,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_customer TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 108,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_agent_queue TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 109,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_agent_queue TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 110,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_agent_queue TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 111,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_agent_queue TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 112,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_agent_queue TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 113,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_case_360 TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 114,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_case_360 TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 115,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_case_360 TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 116,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_case_360 TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 117,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_case_360 TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 118,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_account_scores TO `8d6a0454-cbe0-4a3e-ac3a-276ab185e103`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 119,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_account_scores TO `0658c2c7-656f-44a6-b516-c4fec2402532`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 120,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_account_scores TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 121,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_account_scores TO `abf154bb-4b34-449b-8c2f-d165c865b4c6`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 122,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_account_scores TO `7833fb8d-8916-4919-8a0d-ba387e72463b`"
+  },
+  {
+    "file": "05_grants.sql",
+    "i": 123,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "GRANT SELECT ON VIEW demo_collections_recovery.app.v_customer_pii TO `bd093b90-2146-4125-a074-712590e3b4a5`"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 1,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER CATALOG demo_collections_recovery SET TAGS ('project' = 'collections-recovery-demo', 'domain' = 'bfsi_collections'"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 2,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER SCHEMA demo_collections_recovery.bronze SET TAGS ('layer' = 'bronze', 'quality' = 'raw')"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 3,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER SCHEMA demo_collections_recovery.silver SET TAGS ('layer' = 'silver', 'quality' = 'cleansed')"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 4,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER SCHEMA demo_collections_recovery.gold SET TAGS ('layer' = 'gold', 'quality' = 'curated')"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 5,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER SCHEMA demo_collections_recovery.features SET TAGS ('layer' = 'features', 'quality' = 'ml_ready')"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 6,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER SCHEMA demo_collections_recovery.ml SET TAGS ('layer' = 'ml', 'quality' = 'model_artifacts')"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 7,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER SCHEMA demo_collections_recovery.metrics SET TAGS ('layer' = 'metrics', 'quality' = 'kpi')"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 8,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER SCHEMA demo_collections_recovery.app SET TAGS ('layer' = 'app', 'quality' = 'secured_views')"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 9,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER SCHEMA demo_collections_recovery.governance_demo SET TAGS ('layer' = 'governance', 'quality' = 'policy')"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 10,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.silver.dim_customer ALTER COLUMN aadhaar_synth SET TAGS ('pii_type' = 'aadhaar', '"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 11,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.silver.dim_customer ALTER COLUMN pan_synth SET TAGS ('pii_type' = 'pan', 'sensitiv"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 12,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.silver.dim_customer ALTER COLUMN phone_synth SET TAGS ('pii_type' = 'phone', 'sens"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 13,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.gold.dim_customer ALTER COLUMN aadhaar_synth SET TAGS ('pii_type' = 'aadhaar', 'se"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 14,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.gold.dim_customer ALTER COLUMN pan_synth SET TAGS ('pii_type' = 'pan', 'sensitivit"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 15,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.gold.dim_customer ALTER COLUMN phone_synth SET TAGS ('pii_type' = 'phone', 'sensit"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 16,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.bronze.customers ALTER COLUMN aadhaar_synth SET TAGS ('pii_type' = 'aadhaar', 'sen"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 17,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.bronze.customers ALTER COLUMN pan_synth SET TAGS ('pii_type' = 'pan', 'sensitivity"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 18,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.bronze.customers ALTER COLUMN phone_synth SET TAGS ('pii_type' = 'phone', 'sensiti"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 19,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.governance_demo.dim_customer_pii SET TAGS ('governance' = 'masked_row_filtered', '"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 20,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.governance_demo.dim_customer_pii ALTER COLUMN aadhaar_synth SET TAGS ('pii_type' ="
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 21,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.governance_demo.dim_customer_pii ALTER COLUMN pan_synth SET TAGS ('pii_type' = 'pa"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 22,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.governance_demo.dim_customer_pii ALTER COLUMN phone_synth SET TAGS ('pii_type' = '"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 23,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.gold.fact_dpd_snapshot SET TAGS ('dq_expectations' = 'dpd_nonneg_bucket_enum', 'gr"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 24,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.gold.fact_ptp SET TAGS ('dq_expectations' = 'ptp_outcome_enum', 'anomaly' = 'team_"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 25,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.gold.fact_nach_bounce SET TAGS ('dq_expectations' = 'bounce_keys', 'anomaly' = 'di"
+  },
+  {
+    "file": "06_tags.sql",
+    "i": 26,
+    "ok": true,
+    "state": "SUCCEEDED",
+    "error": null,
+    "preview": "ALTER TABLE demo_collections_recovery.gold.fact_legal_case SET TAGS ('dq_expectations' = 'legal_transition_graph', 'anom"
+  }
+]

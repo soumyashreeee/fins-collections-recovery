@@ -1,0 +1,45 @@
+# Optional CI — CLI `databricks bundle deploy` remains the primary deploy path.
+# Requires repo secrets: DATABRICKS_HOST, DATABRICKS_TOKEN
+name: Databricks Bundle
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "databricks.yml"
+      - "resources/**"
+      - "pipelines/**"
+      - "generators/**"
+      - "ml/**"
+      - "app/lakebase/**"
+      - ".github/workflows/databricks-bundle.yml"
+
+concurrency:
+  group: dab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Databricks CLI
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+          databricks version
+
+      - name: Bundle validate (strict)
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: databricks bundle validate --strict -t dev
+
+      - name: Bundle deploy
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: databricks bundle deploy -t dev --auto-approve

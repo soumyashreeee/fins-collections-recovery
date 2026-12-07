@@ -1,0 +1,27 @@
+# Locked synthetic data config — Indian Bank Collections & Recovery demo
+seed: 42
+n_customers: 40000
+n_accounts: 50000
+languages: [en, hi, ta]
+language_mix:
+  en: 0.35
+  hi: 0.45
+  ta: 0.20
+legal_multistep: true
+history_months: 12
+catalog: demo_collections_recovery
+volumes:
+  raw_lms: /Volumes/demo_collections_recovery/bronze/raw_lms
+  raw_bureau: /Volumes/demo_collections_recovery/bronze/raw_bureau
+  raw_channels: /Volumes/demo_collections_recovery/bronze/raw_channels
+  raw_field_legal: /Volumes/demo_collections_recovery/bronze/raw_field_legal
+  ref_rbi: /Volumes/demo_collections_recovery/bronze/ref_rbi
+  ref_i18n: /Volumes/demo_collections_recovery/bronze/ref_i18n
+products: [PL, CC, HL, AL, MSME, GL, KCC]
+anomalies:
+  - diwali_nach_bounce
+  - vendor_tele_outage
+  - kcc_early_warning
+  - broken_ptp_field_team
+  - lok_adalat_settle_cluster
+bank_name: Bharat Trust Bank (synthetic)

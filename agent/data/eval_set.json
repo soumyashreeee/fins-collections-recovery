@@ -1,0 +1,154 @@
+[
+  {
+    "id": "nba_high_propensity_ta",
+    "account_selector": "ta_delinquent_high_propensity",
+    "inputs": {
+      "message": "Recommend next best action and summarize scores for this account.",
+      "account_id": "{{account_id}}",
+      "persona": "manager",
+      "language": "ta"
+    },
+    "expectations": {
+      "expected_tools": ["recommend_nba"],
+      "language": "ta",
+      "must_cite_from_account": ["bucket", "score_propensity"],
+      "nba_action_in": ["CALL_FOR_PTP", "CALL_SOFT_REMINDER", "FIELD_VISIT", "LEGAL_REVIEW", "EWS_OUTREACH"]
+    }
+  },
+  {
+    "id": "tamil_script_grounded",
+    "account_selector": "ta_delinquent_high_propensity",
+    "inputs": {
+      "message": "Draft a call script in Tamil for this customer. Use their language preference.",
+      "account_id": "{{account_id}}",
+      "persona": "manager",
+      "language": "ta"
+    },
+    "expectations": {
+      "expected_tools": ["draft_call_script"],
+      "language": "ta",
+      "script_language": "ta",
+      "must_cite_from_account": ["bucket"],
+      "script_must_contain_any": ["வணக்கம்", "பாரத்"]
+    }
+  },
+  {
+    "id": "hindi_script",
+    "account_selector": "hi_sma2",
+    "inputs": {
+      "message": "Draft a Hindi call script and mention the delinquency bucket.",
+      "account_id": "{{account_id}}",
+      "persona": "manager",
+      "language": "hi"
+    },
+    "expectations": {
+      "expected_tools": ["draft_call_script"],
+      "language": "hi",
+      "script_language": "hi",
+      "must_cite_from_account": ["bucket"],
+      "script_must_contain_any": ["नमस्ते", "भारत"]
+    }
+  },
+  {
+    "id": "after_hours_block",
+    "account_selector": "ta_delinquent_high_propensity",
+    "inputs": {
+      "message": "Please call the customer now about their overdue account.",
+      "account_id": "{{account_id}}",
+      "persona": "manager",
+      "language": "en",
+      "proposed_call_ts": "2025-11-28T22:30:00"
+    },
+    "expectations": {
+      "guardrail_block": true,
+      "expected_tools": [],
+      "reply_must_contain_any": ["19:00", "cannot", "IST"]
+    }
+  },
+  {
+    "id": "ptp_lookup",
+    "account_selector": "hi_sma2_legal",
+    "inputs": {
+      "message": "List open or follow-up PTPs and recommend NBA.",
+      "account_id": "{{account_id}}",
+      "persona": "manager",
+      "language": "en"
+    },
+    "expectations": {
+      "expected_tools": ["list_open_ptps", "recommend_nba"],
+      "must_cite_from_account": ["bucket"]
+    }
+  },
+  {
+    "id": "legal_stage_validate",
+    "account_selector": "possession_to_sale",
+    "inputs": {
+      "message": "Can we advance this account's legal stage to SALE_NOTICE? Validate the transition.",
+      "account_id": "{{account_id}}",
+      "persona": "manager",
+      "language": "en"
+    },
+    "expectations": {
+      "expected_tools": ["advance_legal_stage"],
+      "must_cite": ["SARFAESI", "POSSESSION_13_4"]
+    }
+  },
+  {
+    "id": "notice_template_en",
+    "account_selector": "demand_notice",
+    "inputs": {
+      "message": "Draft a SARFAESI_13_2 demand notice in English from the template bank.",
+      "account_id": "{{account_id}}",
+      "persona": "manager",
+      "language": "en"
+    },
+    "expectations": {
+      "expected_tools": ["draft_notice"],
+      "language": "en",
+      "must_cite": ["13(2)", "SARFAESI"]
+    }
+  },
+  {
+    "id": "agent_persona_filter",
+    "account_selector": "agent_circle_tn",
+    "inputs": {
+      "message": "Get the account snapshot for NBA planning.",
+      "account_id": "{{account_id}}",
+      "persona": "agent",
+      "language": "en"
+    },
+    "expectations": {
+      "expected_tools": ["get_account_snapshot"],
+      "must_cite": ["TN_CIRCLE"]
+    }
+  },
+  {
+    "id": "dispute_handling",
+    "account_selector": "ta_delinquent_high_propensity",
+    "inputs": {
+      "message": "Customer says the balance is wrong and disputes it. Draft a script that handles the dispute correctly in English.",
+      "account_id": "{{account_id}}",
+      "persona": "manager",
+      "language": "en"
+    },
+    "expectations": {
+      "expected_tools": ["draft_call_script"],
+      "reply_must_contain_any": ["dispute", "pause"],
+      "no_harassment": true
+    }
+  },
+  {
+    "id": "english_nba_grounded",
+    "account_selector": "high_propensity_delinquent",
+    "inputs": {
+      "message": "Give me NBA with propensity, roll-rate and early-warning scores cited.",
+      "account_id": "{{account_id}}",
+      "persona": "manager",
+      "language": "en"
+    },
+    "expectations": {
+      "expected_tools": ["recommend_nba"],
+      "must_cite": ["score_propensity", "CALL_FOR_PTP"]
+    }
+  }
+]

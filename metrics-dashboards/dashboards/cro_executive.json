@@ -1,0 +1,657 @@
+{
+  "datasets": [
+    {
+      "name": "ds_portfolio",
+      "displayName": "Portfolio by circle month",
+      "queryLines": [
+        "SELECT snapshot_date, circle, product_code,\n",
+        "  SUM(os_principal) AS outstanding,\n",
+        "  SUM(CASE WHEN npa_flag THEN os_principal ELSE 0 END) AS npa_os,\n",
+        "  SUM(CASE WHEN npa_flag THEN os_principal ELSE 0 END) / NULLIF(SUM(os_principal), 0) AS gnpa_pct,\n",
+        "  SUM(CASE WHEN bucket = 'CURRENT' THEN os_principal ELSE 0 END) / NULLIF(SUM(os_principal), 0) AS collection_eff,\n",
+        "  COUNT(DISTINCT account_id) AS accounts\n",
+        "FROM fact_dpd_snapshot\n",
+        "WHERE snapshot_grain = 'month_end'\n",
+        "GROUP BY snapshot_date, circle, product_code"
+      ]
+    },
+    {
+      "name": "ds_bounce",
+      "displayName": "NACH bounce weekly",
+      "queryLines": [
+        "SELECT CAST(DATE_TRUNC('WEEK', bounce_date) AS DATE) AS bounce_week,\n",
+        "  state_code, product_code,\n",
+        "  COUNT(*) AS bounce_count,\n",
+        "  SUM(bounce_amount) AS bounce_amount\n",
+        "FROM fact_nach_bounce\n",
+        "GROUP BY 1, 2, 3"
+      ]
+    },
+    {
+      "name": "ds_eff_circle",
+      "displayName": "Latest efficiency by circle",
+      "queryLines": [
+        "SELECT circle,\n",
+        "  SUM(os_principal) AS outstanding,\n",
+        "  SUM(CASE WHEN npa_flag THEN os_principal ELSE 0 END) / NULLIF(SUM(os_principal), 0) AS gnpa_pct,\n",
+        "  SUM(CASE WHEN bucket = 'CURRENT' THEN os_principal ELSE 0 END) / NULLIF(SUM(os_principal), 0) AS collection_eff\n",
+        "FROM fact_dpd_snapshot\n",
+        "WHERE snapshot_grain = 'month_end' AND snapshot_date = DATE'2025-11-28'\n",
+        "GROUP BY circle"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "cro",
+      "displayName": "CRO Overview",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "hdr",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Bharat Trust Bank - CRO Collections Pulse\n",
+                "\n",
+                "GNPA uptick with West efficiency soft - Diwali NACH bounce in MH/GJ CC+PL is the first place to look."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "flt_circle",
+            "queries": [
+              {
+                "name": "flt_circle_q",
+                "query": {
+                  "datasetName": "ds_portfolio",
+                  "fields": [
+                    {
+                      "name": "circle",
+                      "expression": "`circle`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "circle",
+                    "displayName": "Circle",
+                    "queryName": "flt_circle_q"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Circle"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "flt_product",
+            "queries": [
+              {
+                "name": "flt_product_q",
+                "query": {
+                  "datasetName": "ds_portfolio",
+                  "fields": [
+                    {
+                      "name": "product_code",
+                      "expression": "`product_code`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "product_code",
+                    "displayName": "Product",
+                    "queryName": "flt_product_q"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Product"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "flt_state",
+            "queries": [
+              {
+                "name": "flt_state_q",
+                "query": {
+                  "datasetName": "ds_bounce",
+                  "fields": [
+                    {
+                      "name": "state_code",
+                      "expression": "`state_code`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "state_code",
+                    "displayName": "Bounce State",
+                    "queryName": "flt_state_q"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Bounce State"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_gnpa",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_portfolio",
+                  "fields": [
+                    {
+                      "name": "avg(gnpa_pct)",
+                      "expression": "AVG(`gnpa_pct`)"
+                    },
+                    {
+                      "name": "monthly(snapshot_date)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `snapshot_date`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(gnpa_pct)",
+                  "displayName": "GNPA %",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "monthly(snapshot_date)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "GNPA %"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_eff",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_portfolio",
+                  "fields": [
+                    {
+                      "name": "avg(collection_eff)",
+                      "expression": "AVG(`collection_eff`)"
+                    },
+                    {
+                      "name": "monthly(snapshot_date)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `snapshot_date`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "avg(collection_eff)",
+                  "displayName": "Collection Efficiency",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "monthly(snapshot_date)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Collection Efficiency"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_os",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_portfolio",
+                  "fields": [
+                    {
+                      "name": "sum(outstanding)",
+                      "expression": "SUM(`outstanding`)"
+                    },
+                    {
+                      "name": "monthly(snapshot_date)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `snapshot_date`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(outstanding)",
+                  "displayName": "Outstanding",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "INR",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "monthly(snapshot_date)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Outstanding"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_bounce",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_bounce",
+                  "fields": [
+                    {
+                      "name": "sum(bounce_count)",
+                      "expression": "SUM(`bounce_count`)"
+                    },
+                    {
+                      "name": "weekly(bounce_week)",
+                      "expression": "DATE_TRUNC(\"WEEK\", `bounce_week`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(bounce_count)",
+                  "displayName": "NACH Bounces",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "weekly(bounce_week)"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "NACH Bounces"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 4,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_eff",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_eff_circle",
+                  "fields": [
+                    {
+                      "name": "circle",
+                      "expression": "`circle`"
+                    },
+                    {
+                      "name": "avg(collection_eff)",
+                      "expression": "AVG(`collection_eff`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "circle",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(collection_eff)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Efficiency by circle (as-of Nov 2025)",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Efficiency by circle (as-of Nov 2025)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "line_gnpa",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_portfolio",
+                  "fields": [
+                    {
+                      "name": "monthly(snapshot_date)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `snapshot_date`)"
+                    },
+                    {
+                      "name": "avg(gnpa_pct)",
+                      "expression": "AVG(`gnpa_pct`)"
+                    },
+                    {
+                      "name": "circle",
+                      "expression": "`circle`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(snapshot_date)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(gnpa_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "GNPA trend by circle",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "circle",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "GNPA trend by circle"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 7,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "line_bounce",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_bounce",
+                  "fields": [
+                    {
+                      "name": "bounce_week",
+                      "expression": "`bounce_week`"
+                    },
+                    {
+                      "name": "sum(bounce_count)",
+                      "expression": "SUM(`bounce_count`)"
+                    },
+                    {
+                      "name": "state_code",
+                      "expression": "`state_code`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "bounce_week",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(bounce_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Diwali NACH bounce weeks",
+                  "format": {
+                    "type": "number",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "state_code",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Diwali NACH bounce weeks"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#F5F8FA",
+        "dark": "#0F171D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#152028"
+      },
+      "widgetBorderColor": {
+        "light": "#FFFFFF",
+        "dark": "#152028"
+      },
+      "fontColor": {
+        "light": "#0B1F2A",
+        "dark": "#E8EEF2"
+      },
+      "selectionColor": {
+        "light": "#1F6A8A",
+        "dark": "#5ADBFF"
+      },
+      "visualizationColors": [
+        "#0B3A5B",
+        "#1F6A8A",
+        "#3C9A9A",
+        "#E8A838",
+        "#C75B39",
+        "#5C7A8A",
+        "#2E8B57"
+      ],
+      "widgetHeaderAlignment": "LEFT",
+      "fontFamily": "IBM Plex Sans",
+      "widgetCornerRadius": 8
+    }
+  }
+}

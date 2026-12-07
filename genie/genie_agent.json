@@ -1,0 +1,1250 @@
+{
+  "version": 2,
+  "config": {
+    "sample_questions": [
+      {
+        "id": "05b6083c7198465584e3cc9862f17a3e",
+        "question": [
+          "Which circle has the highest GNPA percent as of the November 2025 month-end snapshot?"
+        ]
+      },
+      {
+        "id": "18b654c43bcb46c3989aa24c15de8199",
+        "question": [
+          "What is the PTP kept rate for TEAM_WEST_02 compared with other field teams?"
+        ]
+      },
+      {
+        "id": "517ea70259c5422eb8615e92fb33be3f",
+        "question": [
+          "How many VENDOR_OUTAGE contact attempts did VEND_NORTH_01 have?"
+        ]
+      },
+      {
+        "id": "55fdda93c4a64ca18f50496fcec52d58",
+        "question": [
+          "How many NACH bounces hit MH and GJ credit card and personal loan accounts during the Diwali window Oct\u2013Nov 2025?"
+        ]
+      },
+      {
+        "id": "5bbd9a02736f4e008f0cf08ba6153364",
+        "question": [
+          "For Maharashtra, what is the SMA-0 flow rate to worse buckets by product for October 2025 month-end transitions?"
+        ]
+      },
+      {
+        "id": "5f75e833f5964484bf45ed2cc1380460",
+        "question": [
+          "How many Lok Adalat AWARD_CONSENT settlements are in WEST and what settled amount?"
+        ]
+      },
+      {
+        "id": "7d72153090434b32adb4f31047842dc3",
+        "question": [
+          "Which KCC early-warning districts are tagged and how many accounts in each?"
+        ]
+      },
+      {
+        "id": "83e88c94c0354c879735c9887799c608",
+        "question": [
+          "Break down SMA and NPA bucket account counts as of 2025-11-28 month-end."
+        ]
+      },
+      {
+        "id": "84d186510ba644808acfb0459c343670",
+        "question": [
+          "What is the SARFAESI demand notice (13/2) to possession (13/4) conversion rate?"
+        ]
+      },
+      {
+        "id": "92325312722e48ec9169c0dadef11811",
+        "question": [
+          "What is cost-to-collect for TEAM_WEST_02 versus peer teams?"
+        ]
+      },
+      {
+        "id": "a6cf49723c3845cfb9bc5d6496e37b69",
+        "question": [
+          "Show NPA percent and collection-efficiency proxy by circle for November 2025 month-end."
+        ]
+      },
+      {
+        "id": "ee463a29df3243afb839fefdf87fb540",
+        "question": [
+          "How many legal cases are currently in DRT versus SARFAESI versus Lok Adalat?"
+        ]
+      }
+    ]
+  },
+  "data_sources": {
+    "tables": [
+      {
+        "identifier": "demo_collections_recovery.gold.dim_account",
+        "description": [
+          "Current account dimension: product, team/agent, circle/state, KCC EWS district, planted anomaly flags."
+        ],
+        "column_configs": [
+          {
+            "column_name": "__START_AT",
+            "exclude": true
+          },
+          {
+            "column_name": "account_id",
+            "description": [
+              "Account primary key."
+            ]
+          },
+          {
+            "column_name": "agent_id",
+            "description": [
+              "Assigned agent id."
+            ],
+            "synonyms": [
+              "agent"
+            ]
+          },
+          {
+            "column_name": "anom_broken_ptp_field",
+            "description": [
+              "Flag for broken-PTP field team story accounts."
+            ]
+          },
+          {
+            "column_name": "anom_diwali_bounce_eligible",
+            "description": [
+              "Flag for Diwali NACH bounce story eligibility."
+            ]
+          },
+          {
+            "column_name": "anom_vendor_north",
+            "description": [
+              "Flag for North vendor-outage story accounts."
+            ]
+          },
+          {
+            "column_name": "assigned_team",
+            "description": [
+              "Field/tele collections team id, e.g. TEAM_WEST_02."
+            ],
+            "synonyms": [
+              "team",
+              "field team"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "circle",
+            "description": [
+              "Collections circle: WEST, NORTH, EAST, SOUTH, TN_CIRCLE."
+            ],
+            "synonyms": [
+              "region",
+              "zone"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "customer_id",
+            "description": [
+              "FK to customer."
+            ]
+          },
+          {
+            "column_name": "disbursed_on",
+            "description": [
+              "Disbursement date."
+            ]
+          },
+          {
+            "column_name": "kcc_ew_district",
+            "description": [
+              "KCC early-warning district tag (AHMEDNAGAR, SOLAPUR) when applicable."
+            ],
+            "synonyms": [
+              "KCC EWS district",
+              "early warning district",
+              "KCC district"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "language_pref",
+            "description": [
+              "Preferred language en/hi/ta."
+            ],
+            "synonyms": [
+              "language"
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "product_code",
+            "description": [
+              "Product code: PL, CC, HL, AL, MSME, GL, KCC."
+            ],
+            "synonyms": [
+              "product",
+              "loan type"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "sanctioned_amount",
+            "description": [
+              "Sanctioned limit / loan amount INR."
+            ]
+          },
+          {
+            "column_name": "secured_flag",
+            "description": [
+              "True if typically secured product."
+            ]
+          },
+          {
+            "column_name": "segment",
+            "description": [
+              "Customer segment."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "state_code",
+            "description": [
+              "Indian state code, e.g. MH, GJ."
+            ],
+            "synonyms": [
+              "state"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.gold.dim_customer",
+        "description": [
+          "Current customer dimension for geography/language/segment. Raw PII columns are excluded from Genie scope."
+        ],
+        "column_configs": [
+          {
+            "column_name": "__START_AT",
+            "exclude": true
+          },
+          {
+            "column_name": "aadhaar_synth",
+            "exclude": true
+          },
+          {
+            "column_name": "circle",
+            "description": [
+              "Collections circle."
+            ],
+            "synonyms": [
+              "region"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "customer_id",
+            "description": [
+              "Customer primary key."
+            ]
+          },
+          {
+            "column_name": "customer_name",
+            "exclude": true
+          },
+          {
+            "column_name": "kcc_ew_district",
+            "description": [
+              "KCC early-warning district when tagged."
+            ],
+            "synonyms": [
+              "KCC EWS district"
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "language_pref",
+            "description": [
+              "Preferred language en/hi/ta."
+            ],
+            "synonyms": [
+              "language"
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "pan_synth",
+            "exclude": true
+          },
+          {
+            "column_name": "phone_synth",
+            "exclude": true
+          },
+          {
+            "column_name": "segment",
+            "description": [
+              "Customer segment."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "state_code",
+            "description": [
+              "State code."
+            ],
+            "synonyms": [
+              "state"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "state_name",
+            "description": [
+              "State display name."
+            ]
+          }
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.gold.dim_product",
+        "description": [
+          "Product reference: PL, CC, HL, AL, MSME, GL, KCC."
+        ],
+        "column_configs": [
+          {
+            "column_name": "product_code",
+            "description": [
+              "Product code."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "product_name",
+            "description": [
+              "Product display name."
+            ]
+          },
+          {
+            "column_name": "secured_typical",
+            "description": [
+              "Typical secured flag for the product."
+            ]
+          }
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.gold.fact_contact_attempt",
+        "description": [
+          "Contact attempts across channels/vendors \u2014 includes VEND_NORTH_01 outage rows."
+        ],
+        "column_configs": [
+          {
+            "column_name": "account_id",
+            "description": [
+              "Account key."
+            ]
+          },
+          {
+            "column_name": "agent_id",
+            "description": [
+              "Agent."
+            ]
+          },
+          {
+            "column_name": "assigned_team",
+            "description": [
+              "Team."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "attempt_id",
+            "description": [
+              "Attempt id."
+            ]
+          },
+          {
+            "column_name": "attempt_ts",
+            "description": [
+              "Attempt timestamp."
+            ]
+          },
+          {
+            "column_name": "call_hour_ist",
+            "description": [
+              "Call hour in IST."
+            ]
+          },
+          {
+            "column_name": "channel",
+            "description": [
+              "Contact channel."
+            ],
+            "synonyms": [
+              "dialer channel"
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "circle",
+            "description": [
+              "Circle."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "contact_result",
+            "description": [
+              "Result including VENDOR_OUTAGE, RPC, etc."
+            ],
+            "synonyms": [
+              "result",
+              "disposition"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "language_pref",
+            "description": [
+              "Language."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "product_code",
+            "description": [
+              "Product."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "state_code",
+            "description": [
+              "State."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "vendor_id",
+            "description": [
+              "Vendor id e.g. VEND_NORTH_01."
+            ],
+            "synonyms": [
+              "vendor"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.gold.fact_dpd_snapshot",
+        "description": [
+          "DPD / bucket / outstanding snapshots. Use snapshot_grain='month_end' for portfolio; daily for delinquent deep dives."
+        ],
+        "column_configs": [
+          {
+            "column_name": "account_id",
+            "description": [
+              "Account key."
+            ]
+          },
+          {
+            "column_name": "bucket",
+            "description": [
+              "IRAC bucket: CURRENT, SMA-0, SMA-1, SMA-2, NPA_SUBSTANDARD."
+            ],
+            "synonyms": [
+              "SMA bucket",
+              "asset class",
+              "IRAC bucket"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "circle",
+            "description": [
+              "Circle."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "dpd",
+            "description": [
+              "Days past due."
+            ],
+            "synonyms": [
+              "days past due",
+              "arrears days"
+            ]
+          },
+          {
+            "column_name": "npa_flag",
+            "description": [
+              "True when account is NPA."
+            ],
+            "synonyms": [
+              "NPA"
+            ]
+          },
+          {
+            "column_name": "os_interest",
+            "description": [
+              "Outstanding interest INR."
+            ]
+          },
+          {
+            "column_name": "os_principal",
+            "description": [
+              "Outstanding principal INR."
+            ],
+            "synonyms": [
+              "outstanding",
+              "POS"
+            ]
+          },
+          {
+            "column_name": "product_code",
+            "description": [
+              "Product."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "snapshot_date",
+            "description": [
+              "Snapshot as-of date."
+            ],
+            "synonyms": [
+              "as of date",
+              "month end"
+            ]
+          },
+          {
+            "column_name": "snapshot_grain",
+            "description": [
+              "month_end or daily."
+            ],
+            "synonyms": [
+              "grain"
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "state_code",
+            "description": [
+              "State."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.gold.fact_legal_case",
+        "description": [
+          "Current legal case stage for SARFAESI / DRT / Lok Adalat."
+        ],
+        "column_configs": [
+          {
+            "column_name": "account_id",
+            "description": [
+              "Account key."
+            ]
+          },
+          {
+            "column_name": "case_id",
+            "description": [
+              "Case id."
+            ]
+          },
+          {
+            "column_name": "circle",
+            "description": [
+              "Circle."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "current_stage",
+            "description": [
+              "Current stage e.g. DEMAND_13_2, POSSESSION_13_4, AWARD_CONSENT, SITTING."
+            ],
+            "synonyms": [
+              "stage",
+              "legal stage"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "filed_on",
+            "description": [
+              "Filing date."
+            ]
+          },
+          {
+            "column_name": "process",
+            "description": [
+              "Legal process: SARFAESI, DRT, LOK_ADALAT."
+            ],
+            "synonyms": [
+              "legal process",
+              "forum"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "product_code",
+            "description": [
+              "Product."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "sanctioned_amount",
+            "description": [
+              "Sanctioned amount INR."
+            ]
+          },
+          {
+            "column_name": "secured_flag",
+            "description": [
+              "Secured collateral flag."
+            ]
+          },
+          {
+            "column_name": "stage_effective_at",
+            "description": [
+              "When current stage became effective."
+            ]
+          },
+          {
+            "column_name": "state_code",
+            "description": [
+              "State."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "status",
+            "description": [
+              "Case status."
+            ],
+            "enable_entity_matching": true
+          }
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.gold.fact_legal_stage_event",
+        "description": [
+          "Legal stage transition events including Lok Adalat awards and SARFAESI conversions."
+        ],
+        "column_configs": [
+          {
+            "column_name": "account_id",
+            "description": [
+              "Account key."
+            ]
+          },
+          {
+            "column_name": "actor_role",
+            "description": [
+              "Actor role."
+            ]
+          },
+          {
+            "column_name": "amount_claimed",
+            "description": [
+              "Claimed amount INR."
+            ]
+          },
+          {
+            "column_name": "amount_settled",
+            "description": [
+              "Settled amount INR."
+            ],
+            "synonyms": [
+              "settlement amount"
+            ]
+          },
+          {
+            "column_name": "case_id",
+            "description": [
+              "Case id."
+            ]
+          },
+          {
+            "column_name": "circle",
+            "description": [
+              "Circle."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "document_type",
+            "description": [
+              "Document type."
+            ]
+          },
+          {
+            "column_name": "event_id",
+            "description": [
+              "Event id."
+            ]
+          },
+          {
+            "column_name": "event_ts",
+            "description": [
+              "Event timestamp."
+            ]
+          },
+          {
+            "column_name": "from_stage",
+            "description": [
+              "Prior stage."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "process",
+            "description": [
+              "SARFAESI / DRT / LOK_ADALAT."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "product_code",
+            "description": [
+              "Product."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "state_code",
+            "description": [
+              "State."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "to_stage",
+            "description": [
+              "New stage."
+            ],
+            "synonyms": [
+              "to stage",
+              "award stage"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.gold.fact_nach_bounce",
+        "description": [
+          "NACH bounce events \u2014 Diwali MH/GJ CC+PL spike."
+        ],
+        "column_configs": [
+          {
+            "column_name": "account_id",
+            "description": [
+              "Account key."
+            ]
+          },
+          {
+            "column_name": "bounce_amount",
+            "description": [
+              "Bounced amount INR."
+            ]
+          },
+          {
+            "column_name": "bounce_date",
+            "description": [
+              "Bounce date."
+            ],
+            "synonyms": [
+              "NACH date"
+            ]
+          },
+          {
+            "column_name": "bounce_id",
+            "description": [
+              "Bounce id."
+            ]
+          },
+          {
+            "column_name": "product_code",
+            "description": [
+              "Product."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "reason_code",
+            "description": [
+              "Bounce reason."
+            ],
+            "synonyms": [
+              "reason"
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "state_code",
+            "description": [
+              "State."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.gold.fact_ptp",
+        "description": [
+          "Promise-to-pay events with kept/broken outcome \u2014 surfaces TEAM_WEST_02 anomaly."
+        ],
+        "column_configs": [
+          {
+            "column_name": "account_id",
+            "description": [
+              "Account key."
+            ]
+          },
+          {
+            "column_name": "agent_id",
+            "description": [
+              "Agent."
+            ]
+          },
+          {
+            "column_name": "assigned_team",
+            "description": [
+              "Team responsible for the PTP."
+            ],
+            "synonyms": [
+              "team"
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "circle",
+            "description": [
+              "Circle."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "due_date",
+            "description": [
+              "Promise due date."
+            ]
+          },
+          {
+            "column_name": "kept_flag",
+            "description": [
+              "True if PTP kept; false if broken."
+            ],
+            "synonyms": [
+              "kept",
+              "broken"
+            ]
+          },
+          {
+            "column_name": "outcome",
+            "description": [
+              "Outcome label."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "ptp_amount",
+            "description": [
+              "Promised amount INR."
+            ],
+            "synonyms": [
+              "promise amount"
+            ]
+          },
+          {
+            "column_name": "ptp_date",
+            "description": [
+              "Promise date."
+            ]
+          },
+          {
+            "column_name": "ptp_id",
+            "description": [
+              "PTP id."
+            ]
+          },
+          {
+            "column_name": "state_code",
+            "description": [
+              "State."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          }
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.gold.helper_roll_transitions",
+        "description": [
+          "Consecutive month-end bucket transitions for roll/flow/cure analysis."
+        ],
+        "column_configs": [
+          {
+            "column_name": "account_id",
+            "description": [
+              "Account key."
+            ]
+          },
+          {
+            "column_name": "circle",
+            "description": [
+              "Circle."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "cured_flag",
+            "description": [
+              "1 if cured to better bucket."
+            ]
+          },
+          {
+            "column_name": "from_bucket",
+            "description": [
+              "Prior IRAC bucket."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "from_month",
+            "description": [
+              "From month-end snapshot date."
+            ]
+          },
+          {
+            "column_name": "from_npa",
+            "description": [
+              "Prior NPA flag."
+            ]
+          },
+          {
+            "column_name": "from_os_principal",
+            "description": [
+              "Prior outstanding principal."
+            ]
+          },
+          {
+            "column_name": "from_rank",
+            "exclude": true
+          },
+          {
+            "column_name": "product_code",
+            "description": [
+              "Product."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "rolled_flag",
+            "description": [
+              "1 if rolled to worse bucket."
+            ]
+          },
+          {
+            "column_name": "sma0_rolled_flag",
+            "description": [
+              "1 if SMA-0 rolled worse."
+            ]
+          },
+          {
+            "column_name": "sma1_rolled_flag",
+            "description": [
+              "1 if SMA-1 rolled worse."
+            ]
+          },
+          {
+            "column_name": "state_code",
+            "description": [
+              "State."
+            ],
+            "enable_entity_matching": true,
+            "enable_format_assistance": true
+          },
+          {
+            "column_name": "stayed_flag",
+            "description": [
+              "1 if stayed."
+            ]
+          },
+          {
+            "column_name": "to_bucket",
+            "description": [
+              "Next IRAC bucket."
+            ],
+            "enable_entity_matching": true
+          },
+          {
+            "column_name": "to_month",
+            "description": [
+              "To month-end snapshot date."
+            ]
+          },
+          {
+            "column_name": "to_npa",
+            "description": [
+              "Next NPA flag."
+            ]
+          },
+          {
+            "column_name": "to_os_principal",
+            "description": [
+              "Next outstanding principal."
+            ]
+          },
+          {
+            "column_name": "to_rank",
+            "exclude": true
+          },
+          {
+            "column_name": "was_sma0_flag",
+            "description": [
+              "1 if from bucket was SMA-0."
+            ]
+          },
+          {
+            "column_name": "was_sma1_flag",
+            "description": [
+              "1 if from bucket was SMA-1."
+            ]
+          }
+        ]
+      }
+    ],
+    "metric_views": [
+      {
+        "identifier": "demo_collections_recovery.metrics.contact_ops_kpis",
+        "description": [
+          "Contact ops: RPC rate, vendor outage counts, agent productivity, channel spend."
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.metrics.cost_to_collect_kpis",
+        "description": [
+          "Cost to collect: contact spend relative to kept-PTP recovery by team."
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.metrics.legal_funnel_kpis",
+        "description": [
+          "Legal funnel: SARFAESI demand\u2192possession, Lok Adalat settle rate, recovery rate."
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.metrics.nach_bounce_kpis",
+        "description": [
+          "NACH bounce counts/amounts including Diwali MH_GJ_CC_PL cohort dimension."
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.metrics.portfolio_kpis",
+        "description": [
+          "Portfolio health KPIs from month-end DPD: GNPA%, NPA%, outstanding, collection-efficiency proxy, illustrative PCR."
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.metrics.ptp_kpis",
+        "description": [
+          "PTP kept/broken rates and amounts by team/circle \u2014 TEAM_WEST_02 anomaly."
+        ]
+      },
+      {
+        "identifier": "demo_collections_recovery.metrics.roll_flow_kpis",
+        "description": [
+          "Roll / cure / SMA-0 & SMA-1 flow rates from consecutive month-end transitions."
+        ]
+      }
+    ]
+  },
+  "instructions": {
+    "example_question_sqls": [
+      {
+        "id": "343655c4e3594b838539ce8ea2c65911",
+        "question": [
+          "KCC early-warning district account counts?"
+        ],
+        "sql": [
+          "SELECT dim_account.kcc_ew_district, COUNT(*) AS account_count\nFROM demo_collections_recovery.gold.dim_account AS dim_account\nWHERE dim_account.kcc_ew_district IS NOT NULL\nGROUP BY dim_account.kcc_ew_district\nORDER BY account_count DESC"
+        ]
+      },
+      {
+        "id": "438f6cb936534b4bba31321b1b794333",
+        "question": [
+          "How many vendor outage attempts by vendor?"
+        ],
+        "sql": [
+          "SELECT `Vendor`, MEASURE(`Vendor Outage Count`) AS outage_count\nFROM demo_collections_recovery.metrics.contact_ops_kpis\nWHERE `Contact Result` = 'VENDOR_OUTAGE'\nGROUP BY ALL\nORDER BY outage_count DESC"
+        ]
+      },
+      {
+        "id": "63511ef139c64184878d6b781e5adfa0",
+        "question": [
+          "What is the PTP kept rate by team?"
+        ],
+        "sql": [
+          "SELECT `Team`, MEASURE(`PTP Kept Rate`) AS kept_rate, MEASURE(`PTP Count`) AS ptp_count\nFROM demo_collections_recovery.metrics.ptp_kpis\nGROUP BY ALL\nORDER BY kept_rate ASC"
+        ]
+      },
+      {
+        "id": "7d5a4b4b86c94a2287c97e78f51a156a",
+        "question": [
+          "Which circle has the highest GNPA percent as of November 2025 month-end?"
+        ],
+        "sql": [
+          "SELECT `Circle`, MEASURE(`GNPA Percent`) AS gnpa_pct\nFROM demo_collections_recovery.metrics.portfolio_kpis\nWHERE `Snapshot Date` = DATE '2025-11-28'\nGROUP BY ALL\nORDER BY gnpa_pct DESC"
+        ]
+      },
+      {
+        "id": "d85d96612a7e4c7a9ea56c988abad267",
+        "question": [
+          "Lok Adalat AWARD_CONSENT settlements by circle?"
+        ],
+        "sql": [
+          "SELECT `Circle`, MEASURE(`Lok Adalat Awards`) AS awards, MEASURE(`Amount Settled`) AS settled_amount\nFROM demo_collections_recovery.metrics.legal_funnel_kpis\nWHERE `To Stage` = 'AWARD_CONSENT'\nGROUP BY ALL\nORDER BY awards DESC"
+        ]
+      },
+      {
+        "id": "dac533bda7d042079451bb641c71e49d",
+        "question": [
+          "SMA-0 flow rate by product in Maharashtra for October 2025 transitions?"
+        ],
+        "sql": [
+          "SELECT `Product`, MEASURE(`Flow Rate SMA0`) AS sma0_flow_rate\nFROM demo_collections_recovery.metrics.roll_flow_kpis\nWHERE `From Month` = DATE '2025-10-28' AND `State` = 'MH'\nGROUP BY ALL\nORDER BY sma0_flow_rate DESC"
+        ]
+      },
+      {
+        "id": "e6bcce9bd54e4df49cc0623d7316cb32",
+        "question": [
+          "NACH bounce count for Diwali MH/GJ CC+PL cohort?"
+        ],
+        "sql": [
+          "SELECT MEASURE(`Bounce Count`) AS bounce_count, MEASURE(`Bounce Amount`) AS bounce_amount\nFROM demo_collections_recovery.metrics.nach_bounce_kpis\nWHERE `Diwali Story Cohort` = 'MH_GJ_CC_PL'\n  AND `Bounce Date` BETWEEN DATE '2025-10-01' AND DATE '2025-11-30'"
+        ]
+      },
+      {
+        "id": "e8a04bb6540940218df37a559dd208f6",
+        "question": [
+          "Month-end SMA/NPA bucket counts as of 2025-11-28?"
+        ],
+        "sql": [
+          "SELECT fact_dpd_snapshot.bucket, COUNT(DISTINCT fact_dpd_snapshot.account_id) AS accounts\nFROM demo_collections_recovery.gold.fact_dpd_snapshot AS fact_dpd_snapshot\nWHERE fact_dpd_snapshot.snapshot_grain = 'month_end'\n  AND fact_dpd_snapshot.snapshot_date = DATE '2025-11-28'\nGROUP BY fact_dpd_snapshot.bucket\nORDER BY accounts DESC"
+        ]
+      }
+    ],
+    "text_instructions": [
+      {
+        "id": "fe533795f7e84f3e8c7259ab2a9b5b5a",
+        "content": [
+          "You are the Bharat Trust Bank (synthetic) Collections & Recovery Genie for Indian retail/MSME portfolios. Prefer Metric Views with MEASURE() for KPIs; use gold tables for account/legal detail and KCC early-warning districts.",
+          "IRAC / asset quality vocabulary: CURRENT = standard; SMA-0 = 1\u201330 DPD special mention; SMA-1 = 31\u201360; SMA-2 = 61\u201390; NPA_SUBSTANDARD = >90 DPD (NPA). GNPA % = NPA outstanding / total outstanding principal. NPA % = NPA accounts / accounts. Collection-efficiency proxy = CURRENT outstanding / total outstanding. PCR is illustrative only.",
+          "PTP = promise-to-pay. Kept Flag true = kept; false = broken. TEAM_WEST_02 is a planted broken-PTP anomaly (much lower kept rate than peers).",
+          "Channels / ops: NACH = National Automated Clearing House mandate debit; bounce = failed auto-debit. Diwali story cohort = MH/GJ \u00d7 CC/PL in Oct\u2013Nov 2025 (dimension `Diwali Story Cohort` = MH_GJ_CC_PL). VENDOR_OUTAGE on VEND_NORTH_01 is a planted mid-Sep North vendor outage.",
+          "Legal recovery: SARFAESI Act stages include DEMAND_13_2 (s.13(2) demand) and POSSESSION_13_4 (s.13(4) possession). DRT = Debt Recovery Tribunal. Lok Adalat = alternate dispute settlement; AWARD_CONSENT = consented award. WEST circle has a planted Lok Adalat settle cluster.",
+          "Products: PL personal loan, CC credit card, HL home loan, AL auto, MSME, GL gold loan, KCC Kisan Credit Card / agri. KCC early-warning (EWS) districts are tagged on gold.dim_account.kcc_ew_district (AHMEDNAGAR, SOLAPUR).",
+          "Circles: WEST, NORTH, EAST, SOUTH, TN_CIRCLE. States use ISO-like codes (MH Maharashtra, GJ Gujarat, etc.). Prefer month_end snapshot_grain for portfolio health; daily grain is for DPD>0 deep dives.",
+          "Demo as-of date is 2025-11-28. Never return or ask for raw PII (customer_name, aadhaar_synth, pan_synth, phone_synth) \u2014 those columns are excluded from scope. Currency is INR. Data is fully synthetic for a non-commercial hackathon."
+        ]
+      }
+    ],
+    "join_specs": [
+      {
+        "id": "181587f806824b808e101558c3f3e7e1",
+        "left": {
+          "identifier": "demo_collections_recovery.gold.fact_legal_case",
+          "alias": "fact_legal_case"
+        },
+        "right": {
+          "identifier": "demo_collections_recovery.gold.fact_legal_stage_event",
+          "alias": "fact_legal_stage_event"
+        },
+        "sql": [
+          "`fact_legal_case`.`case_id` = `fact_legal_stage_event`.`case_id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_ONE_TO_MANY--"
+        ]
+      },
+      {
+        "id": "392db3c5431c47b485284fdd6e6bcb40",
+        "left": {
+          "identifier": "demo_collections_recovery.gold.dim_account",
+          "alias": "dim_account"
+        },
+        "right": {
+          "identifier": "demo_collections_recovery.gold.fact_ptp",
+          "alias": "fact_ptp"
+        },
+        "sql": [
+          "`dim_account`.`account_id` = `fact_ptp`.`account_id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_ONE_TO_MANY--"
+        ]
+      },
+      {
+        "id": "7125a6ad9b76435ab56b51cea501a7b9",
+        "left": {
+          "identifier": "demo_collections_recovery.gold.dim_account",
+          "alias": "dim_account"
+        },
+        "right": {
+          "identifier": "demo_collections_recovery.gold.fact_dpd_snapshot",
+          "alias": "fact_dpd_snapshot"
+        },
+        "sql": [
+          "`dim_account`.`account_id` = `fact_dpd_snapshot`.`account_id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_ONE_TO_MANY--"
+        ]
+      },
+      {
+        "id": "ceab91cab650476face2e2fa1a0cfb6c",
+        "left": {
+          "identifier": "demo_collections_recovery.gold.dim_customer",
+          "alias": "dim_customer"
+        },
+        "right": {
+          "identifier": "demo_collections_recovery.gold.dim_account",
+          "alias": "dim_account"
+        },
+        "sql": [
+          "`dim_customer`.`customer_id` = `dim_account`.`customer_id`",
+          "--rt=FROM_RELATIONSHIP_TYPE_ONE_TO_MANY--"
+        ]
+      }
+    ]
+  }
+}

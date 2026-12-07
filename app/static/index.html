@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bharat Trust Bank — Collections Workbench</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1>Bharat Trust Bank</h1>
+          <p>Collections &amp; Recovery Workbench · synthetic demo</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="servingChip" class="serving-chip">Warming Lakebase…</span>
+        <button id="btnWarm" class="secondary" type="button">Warm</button>
+        <button id="btnRefresh" class="secondary" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <div id="fallbackBanner" class="banner" role="status"></div>
+
+    <section class="panel" style="margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center">
+        <div>
+          <h2 style="margin:0">Demo persona</h2>
+          <p class="sub" style="margin:.25rem 0 0">Real UC masks/row filters via governance views + persona map. Compliance alone sees full PII.</p>
+        </div>
+        <div id="personaSwitch" class="persona-switch"></div>
+      </div>
+    </section>
+
+    <nav class="nav-tabs" aria-label="Primary">
+      <button type="button" data-view="manager" class="active">Manager pulse</button>
+      <button type="button" data-view="workbench">Case workbench</button>
+      <button type="button" data-view="legal">Legal board</button>
+      <button type="button" data-view="copilot">Copilot EN/HI/TA</button>
+    </nav>
+
+    <main id="view-manager" class="view">
+      <section class="panel">
+        <h2>Manager pulse</h2>
+        <p class="sub">Prioritized book health from Lakebase serving tables (Delta fallback if cold).</p>
+        <div id="kpiGrid" class="grid-3">
+          <div class="skeleton" style="height:88px"></div>
+          <div class="skeleton" style="height:88px"></div>
+          <div class="skeleton" style="height:88px"></div>
+        </div>
+        <div id="kpiExtra" style="margin-top:1rem"></div>
+      </section>
+    </main>
+
+    <main id="view-workbench" class="view hidden">
+      <div class="grid-2">
+        <section class="panel">
+          <h2>Prioritized worklist</h2>
+          <p class="sub">Ranked by dialer priority / propensity · NBA from scores</p>
+          <div class="form-row" style="margin-top:0;margin-bottom:.7rem">
+            <label>Circle
+              <select id="circleFilter">
+                <option value="">All (persona-scoped)</option>
+                <option>WEST</option>
+                <option>TN_CIRCLE</option>
+                <option>NORTH</option>
+                <option>SOUTH</option>
+                <option>EAST</option>
+              </select>
+            </label>
+            <button id="btnLoadWorklist" type="button">Load queue</button>
+          </div>
+          <div id="worklist" class="table-wrap">
+            <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Account 360</h2>
+          <p class="sub" id="accountSub">Select a case from the worklist</p>
+          <div id="accountDetail"><div class="empty">No account selected</div></div>
+          <div class="form-row">
+            <label>PTP amount (INR)
+              <input id="ptpAmount" type="number" min="100" step="100" value="5000" />
+            </label>
+            <label>Due date
+              <input id="ptpDue" type="date" value="2025-12-05" />
+            </label>
+            <button id="btnPtp" class="accent" type="button">Log PTP</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <main id="view-legal" class="view hidden">
+      <section class="panel">
+        <h2>Legal stage board</h2>
+        <p class="sub">SARFAESI / DRT / Lok Adalat multi-step workflow with allowed transitions only</p>
+        <div id="legalBoard"><div class="empty">Open an account with a legal track from the workbench</div></div>
+        <div class="form-row">
+          <label>Advance to
+            <select id="legalNext"></select>
+          </label>
+          <button id="btnLegal" class="accent" type="button">Advance stage</button>
+        </div>
+        <h2 style="margin-top:1.2rem">Timeline</h2>
+        <div id="legalTimeline" class="timeline"></div>
+      </section>
+    </main>
+
+    <main id="view-copilot" class="view hidden">
+      <section class="panel chat">
+        <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:end">
+          <div>
+            <h2>Collections Copilot</h2>
+            <p class="sub">Calls M7 agent · RBI guardrails · languages EN / HI / TA</p>
+          </div>
+          <div class="form-row" style="margin:0">
+            <label>Language
+              <select id="copilotLang">
+                <option value="">Customer pref</option>
+                <option value="en">English</option>
+                <option value="hi">Hindi</option>
+                <option value="ta">Tamil</option>
+              </select>
+            </label>
+            <label>Account
+              <input id="copilotAccount" placeholder="ACC-…" />
+            </label>
+          </div>
+        </div>
+        <div class="chat-tools">
+          <button type="button" class="secondary" data-prompt="Recommend NBA and summarize this account">NBA + summary</button>
+          <button type="button" class="secondary" data-prompt="Draft a call script in the customer's language">Draft script</button>
+          <button type="button" class="secondary" data-prompt="Draft a PTP reminder notice">Draft notice</button>
+          <button type="button" class="secondary" data-prompt="Schedule a call tonight at 22:30" data-call-ts="2025-11-28T22:30:00">After-hours (guardrail)</button>
+        </div>
+        <div id="chatLog" class="chat-log"></div>
+        <div class="chat-compose">
+          <textarea id="chatInput" placeholder="Ask the copilot…"></textarea>
+          <button id="btnSend" class="accent" type="button">Send</button>
+        </div>
+        <p class="footer-note">AI-generated — verify balances and legal stages against the case panel. Runs as app service identity with persona-scoped tools.</p>
+      </section>
+    </main>
+
+    <p class="footer-note">Free Edition demo · catalog demo_collections_recovery · metrics illustrative · non-commercial hackathon</p>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
